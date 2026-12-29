@@ -1,0 +1,506 @@
+{
+ "hero": {
+  "w": [
+   760,
+   1500
+  ],
+  "h": 926,
+  "alt": "New Year fireworks over the Chao Phraya, with lit-up boats on the water and the Asiatique Ferris wheel on the right",
+  "by": "Nik Cyclist from Bangkok",
+  "license": "CC BY 2.0",
+  "url": "https://creativecommons.org/licenses/by/2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Bangkok_New_Year_2013_(8333497020).jpg"
+ },
+ "omri": {
+  "w": [
+   480,
+   941
+  ],
+  "h": 1176,
+  "alt": "Omri in a motorbike helmet, stuck in traffic near ICONSIAM on New Year’s Eve"
+ },
+ "burst": {
+  "w": [
+   540,
+   1080
+  ],
+  "h": 1920,
+  "alt": "Fireworks over the river in Bangkok on New Year’s Eve, with lit-up boats below"
+ },
+ "card-fireworks": {
+  "w": [
+   360,
+   720
+  ],
+  "h": 720,
+  "alt": "Gold fireworks fanning up from the river in front of ICONSIAM"
+ },
+ "card-city": {
+  "w": [
+   360,
+   720
+  ],
+  "h": 720,
+  "alt": "The centralwOrld sign and a lit Christmas tree at New Year",
+  "by": "Poonpun2016",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Centralworld2020.jpg"
+ },
+ "card-cruises": {
+  "w": [
+   360,
+   720
+  ],
+  "h": 720,
+  "alt": "Dozens of lit-up boats on the river under New Year fireworks",
+  "by": "PEAK99",
+  "license": "CC BY 3.0",
+  "url": "https://creativecommons.org/licenses/by/3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Fireworks_in_Bangkok_Thailand_2019_06.jpg"
+ },
+ "card-roofs": {
+  "w": [
+   360,
+   720
+  ],
+  "h": 720,
+  "alt": "People dancing on an open rooftop above the lights of Bangkok"
+ },
+ "card-parties": {
+  "w": [
+   360,
+   720
+  ],
+  "h": 720,
+  "alt": "A giant mirror ball and neon tubes above a New Year’s Eve crowd"
+ },
+ "card-dinner": {
+  "w": [
+   360,
+   720
+  ],
+  "h": 720,
+  "alt": "A long table with flowers and candles, facing fireworks over the river"
+ },
+ "card-early": {
+  "w": [
+   360,
+   720
+  ],
+  "h": 720,
+  "alt": "Khon dancers in masks and traditional costume",
+  "by": "Tris T7",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Khon_at_Celebration_of_Coronation_of_King_Rama_X_at_Sanam_luang_by_Trisorn_Triboon.png"
+ },
+ "card-mistakes": {
+  "w": [
+   360,
+   720
+  ],
+  "h": 720,
+  "alt": "Omri in a motorbike helmet, stuck in traffic near ICONSIAM"
+ },
+ "bridgeview": {
+  "w": [
+   760,
+   1520
+  ],
+  "h": 1013,
+  "alt": "ICONSIAM’s fireworks at the start of 2020, seen from Taksin Bridge",
+  "by": "PEAK99",
+  "license": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Fireworks_in_Thailand_beginning_2020_by_Peak_Hora_DSCN4319.jpg"
+ },
+ "onebangkok": {
+  "w": [
+   760,
+   1017
+  ],
+  "h": 679,
+  "alt": "The One Bangkok towers seen across Benjakitti Forest Park",
+  "by": "Chainwit.",
+  "license": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:One_Bangkok_as_seen_from_Benjakiit_Forest_Park_(2025)_01.jpg"
+ },
+ "fortress": {
+  "w": [
+   760,
+   1520
+  ],
+  "h": 1013,
+  "alt": "Phra Sumen Fort in Santi Chai Prakan Park at dusk",
+  "by": "Marcin Konsek",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:2016_Bangkok,_Dystrykt_Phra_Nakhon,_Fort_Phra_Sumen_(02).jpg"
+ },
+ "asiatique": {
+  "w": [
+   640,
+   1024
+  ],
+  "h": 681,
+  "alt": "A crowd filming fireworks at Asiatique, below the Ferris wheel",
+  "by": "Heiko S",
+  "license": "CC BY 2.0",
+  "url": "https://creativecommons.org/licenses/by/2.0",
+  "src": "https://www.flickr.com/photos/hko_s/8230876219/"
+ },
+ "emdistrict": {
+  "w": [
+   640,
+   941
+  ],
+  "h": 628,
+  "alt": "Fireworks and drones above the EM District malls on New Year’s Eve, with crowds in the street and the park below"
+ },
+ "taksin": {
+  "w": [
+   760,
+   1520
+  ],
+  "h": 1013,
+  "alt": "Taksin Bridge over the Chao Phraya under a pink evening sky",
+  "by": "Tris T7",
+  "license": "CC BY 3.0",
+  "url": "https://creativecommons.org/licenses/by/3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%B2_Choapraya_River_of_Thailand_Photographed_by_Trisorn_Triboon-56.jpg"
+ },
+ "iconsiam": {
+  "w": [
+   760,
+   1520
+  ],
+  "h": 1013,
+  "alt": "The riverside plaza at ICONSIAM lit up in the evening",
+  "by": "Supanut Arunoprayote",
+  "license": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Iconsiam_at_Night_(II).jpg"
+ },
+ "arun": {
+  "w": [
+   760,
+   1520
+  ],
+  "h": 1013,
+  "alt": "Wat Arun lit up on the bank of the Chao Phraya",
+  "by": "Nina R from Africa",
+  "license": "CC BY 2.0",
+  "url": "https://creativecommons.org/licenses/by/2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Bangkok_by_night_(50713502428).jpg"
+ },
+ "central": {
+  "w": [
+   480,
+   960
+  ],
+  "h": 960,
+  "alt": "The centralwOrld sign and a lit Christmas tree at New Year",
+  "by": "Poonpun2016",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Centralworld2020.jpg"
+ },
+ "siamsquare": {
+  "w": [
+   480,
+   960
+  ],
+  "h": 960,
+  "alt": "Siam Square’s pedestrian street between the shops",
+  "by": "Tree Lightbulb",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Pedestrianized_Soi_Siam_Square_7.jpg"
+ },
+ "paragon": {
+  "w": [
+   480,
+   960
+  ],
+  "h": 960,
+  "alt": "The lit glass entrance of Siam Paragon beside the BTS line",
+  "by": "Mark Fischer",
+  "license": "CC BY-SA 3.0",
+  "url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Thailand_Bangkok_SiamParagon_Night.jpg"
+ },
+ "wheel": {
+  "w": [
+   480,
+   768
+  ],
+  "h": 768,
+  "alt": "The Asiatique Ferris wheel lit up at night",
+  "by": "black_claw",
+  "license": "CC BY 2.0",
+  "url": "https://creativecommons.org/licenses/by/2.0",
+  "src": "https://www.flickr.com/photos/black_claw/33965210483/"
+ },
+ "samyan": {
+  "w": [
+   480,
+   960
+  ],
+  "h": 960,
+  "alt": "Samyan Mitrtown lit up in pink at night",
+  "by": "Chainwit.",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:SamyanMitrtown102019night.jpg"
+ },
+ "saket": {
+  "w": [
+   480,
+   960
+  ],
+  "h": 960,
+  "alt": "The Golden Mount at Wat Saket lit up at night",
+  "by": "ErwinMeier",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Bangkok_Golden_Mount_01.jpg"
+ },
+ "fleet": {
+  "w": [
+   836,
+   1672
+  ],
+  "h": 941,
+  "alt": "Lit-up boats gathered under New Year fireworks on the Chao Phraya",
+  "by": "PEAK99",
+  "license": "CC BY 3.0",
+  "url": "https://creativecommons.org/licenses/by/3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Fireworks_in_Bangkok_Thailand_2019_06.jpg"
+ },
+ "deck": {
+  "w": [
+   480,
+   1086
+  ],
+  "h": 1448,
+  "alt": "Dinner on an open deck facing ICONSIAM at night"
+ },
+ "rooftop": {
+  "w": [
+   480,
+   1080
+  ],
+  "h": 1350,
+  "alt": "People dancing around a DJ on an open rooftop above the lights of Bangkok"
+ },
+ "mahanakhon": {
+  "w": [
+   480,
+   1152
+  ],
+  "h": 1440,
+  "alt": "The Mahanakhon tower above the lights of central Bangkok",
+  "by": "Ninara from Helsinki",
+  "license": "CC BY 2.0",
+  "url": "https://creativecommons.org/licenses/by/2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:4Y1A1255_Bangkok_(33164950450).jpg"
+ },
+ "icview": {
+  "w": [
+   480,
+   1080
+  ],
+  "h": 1350,
+  "alt": "Fireworks and lit-up boats on the river, seen from a terrace at ICONSIAM"
+ },
+ "rivercity": {
+  "w": [
+   480,
+   1018
+  ],
+  "h": 1272,
+  "alt": "River City Bangkok seen from the river",
+  "by": "River City Bangkok",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:River_City_Aerial_02.jpg"
+ },
+ "party": {
+  "w": [
+   480,
+   960
+  ],
+  "h": 1280,
+  "alt": "A huge crowd facing screens that read Happy New Year and 2026"
+ },
+ "party2": {
+  "w": [
+   480,
+   960
+  ],
+  "h": 1280,
+  "alt": "Laser beams and foil confetti above the dance floor"
+ },
+ "disco": {
+  "w": [
+   480,
+   960
+  ],
+  "h": 1280,
+  "alt": "A giant mirror ball and neon tubes above a New Year’s Eve crowd"
+ },
+ "khaosan": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 853,
+  "alt": "Busy tables outside a bar near Khao San Road at night",
+  "by": "Mr.Peerapong Prasutr",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Bangkok_Khaosan2.jpg"
+ },
+ "centara": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 853,
+  "alt": "Centara Grand towering over centralwOrld at night",
+  "by": "DvTor8303",
+  "license": "CC0",
+  "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "src": "https://commons.wikimedia.org/wiki/File:Centara_Grand_at_CentralWorld_at_night_20261105.jpg"
+ },
+ "table": {
+  "w": [
+   480,
+   941
+  ],
+  "h": 1412,
+  "alt": "A long table set with flowers and candles, facing fireworks over the river"
+ },
+ "atrium": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 960,
+  "alt": "The curved white balconies inside Siam Paragon",
+  "by": "Tris T7",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Paragon_Shopping_Mall_by_Trisorn_Triboon_02.jpg"
+ },
+ "khon": {
+  "w": [
+   640,
+   1180
+  ],
+  "h": 885,
+  "alt": "Khon dancers in masks and traditional costume on a stage in Bangkok",
+  "by": "Tris T7",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Khon_at_Celebration_of_Coronation_of_King_Rama_X_at_Sanam_luang_by_Trisorn_Triboon.png"
+ },
+ "kalayanamit": {
+  "w": [
+   640,
+   1230
+  ],
+  "h": 922,
+  "alt": "A river ferry passing Wat Kalayanamit at sunset",
+  "by": "Nik Cyclist from Bangkok",
+  "license": "CC BY 2.0",
+  "url": "https://creativecommons.org/licenses/by/2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Ferry_and_Wat_Kanlayanamit_(8257519775).jpg"
+ },
+ "muaythai": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 960,
+  "alt": "Two Muay Thai fighters in the ring at Rajadamnern Stadium",
+  "by": "BrokenSphere",
+  "license": "CC BY 3.0",
+  "url": "https://creativecommons.org/licenses/by/3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Muay_Thai_match_at_Rajadamnern_Stadium_2007-05-20_9.JPG"
+ },
+ "emquartier": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 960,
+  "alt": "The garden between the shopping floors at EmQuartier",
+  "by": "กสิณธร ราชโอรส",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B8%94%E0%B8%B4_%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%A1%E0%B8%84%E0%B8%A7%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B8%A2%E0%B8%A3%E0%B9%8C_%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%A7%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_The_Emquartier,Vadhana,Bangkok_(3).jpg"
+ },
+ "gate": {
+  "w": [
+   480,
+   941
+  ],
+  "h": 1176,
+  "alt": "People waiting behind barriers near ICONSIAM on New Year’s Eve"
+ },
+ "hidden": {
+  "w": [
+   480,
+   941
+  ],
+  "h": 1176,
+  "alt": "Midnight fireworks half hidden behind buildings and power lines"
+ },
+ "train": {
+  "w": [
+   480,
+   941
+  ],
+  "h": 1176,
+  "alt": "A BTS train passing above a road full of cars at night"
+ },
+ "fullparty": {
+  "w": [
+   480,
+   941
+  ],
+  "h": 1176,
+  "alt": "A crowd in front of a stage and a lit pool at a riverside party"
+ },
+ "earlyboat": {
+  "w": [
+   480,
+   941
+  ],
+  "h": 1176,
+  "alt": "People eating on the deck of a dinner cruise in front of ICONSIAM"
+ },
+ "ferry": {
+  "w": [
+   480,
+   941
+  ],
+  "h": 1176,
+  "alt": "A ferry crossing the Chao Phraya at sunset"
+ },
+ "centralcrowd": {
+  "w": [
+   480,
+   768
+  ],
+  "h": 960,
+  "alt": "Crowds around the Christmas tree outside centralwOrld at night",
+  "by": "Honou",
+  "license": "CC BY 2.0",
+  "url": "https://creativecommons.org/licenses/by/2.0/",
+  "src": "https://www.flickr.com/photos/9186550@N08/3138459920"
+ }
+}
