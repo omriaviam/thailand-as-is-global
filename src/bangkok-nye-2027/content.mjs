@@ -120,7 +120,7 @@ export const pages = [
     h1: 'On the river at midnight',
     title: "Bangkok New Year’s Eve cruises 2027: how to pick a boat for midnight",
     description: 'Countdown cruises on the Chao Phraya on 31 December 2026: which seats were still open, departure times, piers, return times and prices.',
-    lead: 'These boats are still on the water after midnight. The booking links open on 31 December. Go to the table of seating areas and look for the row marked COUNTDOWN, because the same boat often has an early dinner sailing one row above. Get the area, the pier and the cancellation terms confirmed before you pay.',
+    lead: 'These boats are still on the water after midnight. Make sure you’ve picked 31 December and the countdown sailing, because the same boat often has an early dinner sailing too. In the tables of seating areas the midnight one is marked COUNTDOWN. Get the area, the pier and the cancellation terms confirmed before you pay.',
     help: ['cruise', 'How to spot the right sailing'],
     items: [
       { id: 145, name: 'Bangkok Chaophraya II', area: 'Yodpiman River Walk, Pier D4', th: 'ยอดพิมาน ริเวอร์ วอล์ค', price: '฿10,900',
@@ -133,14 +133,24 @@ export const pages = [
         status: 'One area open when checked, the middle of deck 1',
         text: 'A buffet, a bar and a traditional Thai show. Only the middle of the air-conditioned hall on deck 1 was still open. Children aged 4–10 pay ฿7,500.',
         tip: 'Make sure you’ve picked boat I, and don’t count on a window seat. Boat II had more areas open. There are no refunds.', book: 'Choose this sailing' },
+      { id: 148, name: 'New Horizon', area: 'Terminal 21, Rama 3', th: 'เทอร์มินอล 21 พระราม 3', price: '฿15,000',
+        sails: [['21:45', '00:45', '']],
+        status: 'Only the upper deck was open when checked',
+        text: 'A smaller boat with a Thai and international buffet, draught beer, wine, soft drinks and live music. The places left are on the upper deck, open to the air under a roof. The air-conditioned room is full. Children aged 4–10 pay ฿11,000, and up to age 3 they go free.',
+        tip: 'Not every site shows the same return time. Get it in writing before you pay, and check the cancellation terms.', book: 'Tickets' },
       { id: 114, name: 'White Orchid 3', area: 'River City, Pier 3', th: 'ริเวอร์ ซิตี้ แบงค็อก', price: '฿3,900',
         sails: [['20:45', '01:00', 'Returns to Pier 1']], checkin: 'Pier 3, 18:30–20:30',
         status: 'Not confirmed. Get your seat in writing before you pay',
         text: 'A buffet with sushi and seafood. The seller reports seats in the middle of the air-conditioned hall on deck 1, but its table of seating areas has no row for 31 December. Children aged 4–10 pay ฿3,300.',
         tip: 'Choose <b>River City · White Orchid 3 · Dinner-A</b> at 20:45, even if the page title says Asiatique. White Orchid 1 is full, according to the seller.', book: 'Choose this sailing' },
+      { id: 149, name: 'Bangkok Island Boat Party', area: 'Ratchawong Pier', th: 'ท่าเรือราชวงศ์', price: '฿3,000',
+        sails: [['21:00', '01:00', '']], checkin: 'From 20:00',
+        status: 'Not confirmed. No ticket site was selling when checked',
+        text: 'A party on the water with DJs and karaoke, a welcome drink and a light buffet, and the midnight fireworks seen from the river. Ages 20 and over only. It leaves from Ratchawong Pier, not Bangkok Island’s usual one, and there’s no parking there.',
+        tip: 'The organiser says no tickets are sold at the pier, so don’t turn up without a confirmed one. The party is billed as 420-friendly, which means cannabis.', book: 'Organiser’s page' },
     ],
     where: ['Where will the boat be at midnight?', 'The boats gather near ICONSIAM from about 23:45 to 00:15. You can step out of the hall onto the open deck, but it gets packed and the angle is different on every boat.'],
-    sold: ['Already full', 'At the seller we checked, the countdown sailings of Alangka, The Planet, Luxury White, Smile Riverside and Riverside Kinlen are full. Shangri-La’s Horizon Cruise is full too.', 'See the seller’s board, boat by boat'],
+    sold: ['Already full', 'At the seller we checked, the countdown sailings of Alangka, The Planet, Luxury White, Smile Riverside and Riverside Kinlen are full. So are Shangri-La’s Horizon Cruise and Manohra’s midnight sailing at Anantara.', 'See the seller’s board, boat by boat'],
     sooner: ['Happy to be back before midnight?', 'Four dinner cruises leave between 17:00 and 18:15 and cost far less.', 'early', 'e99', 'See the dinner cruises'],
   },
   {
@@ -365,4 +375,4 @@ export const pages = [
   },
 ]
 
-export const fine = 'Prices are in Thai baht, per person unless a group price is given. ++ means service and tax are added. “On sale when checked” means it was on sale on 30 December 2026, between 12:28 and 14:00 in Bangkok. Availability changes, and a place is only yours once the booking is confirmed.'
+export const fine = 'Prices are in Thai baht, per person unless a group price is given. ++ means service and tax are added. “On sale when checked” means it was on sale on 30 December 2026, between 12:28 and 16:10 in Bangkok. Availability changes, and a place is only yours once the booking is confirmed.'

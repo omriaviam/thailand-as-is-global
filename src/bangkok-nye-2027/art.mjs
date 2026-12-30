@@ -38,6 +38,7 @@ export const boat = ({ open = [], ask = [], trim = N.aqua }) => {
 }
 export const boats = {
   145: { open: ['d1mid', 'd1edge', 'd2mid'], trim: '#ff9d6b' }, 30: { open: ['d1mid'], trim: '#7fe0d0' }, 114: { ask: ['d1mid'], trim: '#e9e4ff' },
+  148: { open: ['d2mid', 'd2edge'], trim: '#c9bdf5' }, 149: { ask: ['roof', 'd2edge', 'd1edge'], trim: '#ff8fb8' },
   99: { open: ['d2mid', 'd2edge'], trim: '#ff8fb8' }, 133: { open: ['d1mid', 'd1edge', 'd2mid', 'd2edge'], trim: '#7fe0d0' }, 134: { open: ['roof', 'bow'], trim: '#ff9d6b' }, 132: { open: ['d1mid', 'd1edge', 'd2mid', 'd2edge'], trim: '#c9bdf5' },
 }
 

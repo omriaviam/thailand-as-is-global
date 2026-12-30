@@ -55,7 +55,7 @@ export const layouts = {
     <div class="wrap">${night(g.items.map(e => [e.id, e.name, e.sails[0][0], e.sails[0][1]]), 20, 26, 'On the water')}</div>
     <div class="wrap boats"><p class="key"><span class="k-open">Open when checked</span><span class="k-ask">Not confirmed</span><span class="k-full">Not open</span><small>A simplified plan of each boat, not to scale</small></p>
     ${g.items.map(e => `<article id="e${e.id}"><div class="ship">${boat(boats[e.id])}</div><div class="pass"><header><h2>${e.name}</h2><p class="where">${e.area}</p>${ui.thai(e)}</header>
-      ${e.sails.map(([a, b, n]) => `<p class="legs"><span>Sails <b>${a}</b></span><span>Back <b>${b}</b></span>${n ? `<small>${n}</small>` : ''}</p>`).join('')}<p class="checkin">Check-in <b>${e.checkin}</b></p>
+      ${e.sails.map(([a, b, n]) => `<p class="legs"><span>Sails <b>${a}</b></span><span>Back <b>${b}</b></span>${n ? `<small>${n}</small>` : ''}</p>`).join('')}${e.checkin ? `<p class="checkin">Check-in <b>${e.checkin}</b></p>` : ''}
       ${status(e)}<p>${e.text}</p>${tip(e)}</div><div class="stub"><p class="price">${e.price}</p><p>per person</p>${ui.actions(e)}</div></article>`).join('')}</div>
     <section class="moored">${wave}<div class="wrap duo"><figure class="circle">${ui.photo('deck', '(max-width:800px) 100vw, 460px')}</figure><div><h2>${g.where[0]}</h2><p>${g.where[1]}</p><h2>${g.sold[0]}</h2><p>${g.sold[1]}</p><p>${ui.out('boats', g.sold[2], 'link')}</p></div></div></section>
     <section class="wrap sooner"><h2>${g.sooner[0]}</h2><p>${g.sooner[1]}</p><p>${ui.inside(...g.sooner.slice(2), 'button')}</p></section>`,
