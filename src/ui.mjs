@@ -19,8 +19,8 @@ export function helpers(ctx) {
     const p = photos[key]
     if (!p) throw Error('No photo called ' + key)
     used.add(key)
-    const src = n => `${root}img/${key}-${n}.webp`
-    return `<img src="${src(p.w[1])}" srcset="${p.w.map(n => `${src(n)} ${n}w`).join(', ')}" sizes="${sizes}" width="${p.w[1]}" height="${p.h}" alt="${esc(alt ?? p.alt)}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+    const src = n => `${root}img/${key}-${n}.${p.ext||"webp"}`
+    return `<img src="${src(p.w.at(-1))}" srcset="${p.w.map(n => `${src(n)} ${n}w`).join(', ')}" sizes="${sizes}" width="${p.w.at(-1)}" height="${p.h}" alt="${esc(alt ?? p.alt)}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
   }
   const out = (key, label, cls, name) => {
     if (!urls[key]) throw Error('No link called ' + key)
@@ -46,11 +46,11 @@ export const credits = ctx => {
     const p = ctx.photos[k]
     return `<li><a href="${esc(p.src)}" target="_blank" rel="noopener noreferrer">${esc(p.alt)}</a>, ${esc(p.by)}${p.license ? `, <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${p.license}</a>` : ''}</li>`
   }).join('')
-  return rows && `<details class="credits"><summary>Photo credits</summary><p>Photos not listed here are Thailand As Is footage. The others have been cropped, edited and compressed, and the ShareAlike ones are shared under the same licence.</p><ul>${rows}</ul></details>`
+  return rows && `<details class="credits"><summary>Photo credits</summary><p>Photos not listed here are Thailand As Is footage. Some photos have been cropped or compressed. ShareAlike images retain their original licence.</p><ul>${rows}</ul></details>`
 }
 
 /** One full HTML document. nav: [{id,label}], page.id is '' on the guide home. */
-export function shell({ guide, page, nav, body, ctx, css, js, site, skyline }) {
+export function shell({ guide, page, nav, body, ctx, css, js, site }) {
   const { href } = helpers(ctx)
   const url = `${site}guides/${guide.slug}/${page.id ? page.id + '/' : ''}`
   const item = n => `<a href="${href(n.id)}"${n.id === page.id ? ' aria-current="page"' : ''}>${n.label}</a>`
@@ -63,7 +63,7 @@ export function shell({ guide, page, nav, body, ctx, css, js, site, skyline }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.title)} | Thailand As Is</title>
 <meta name="description" content="${esc(page.description)}">
-<meta name="theme-color" content="#14122b">
+<meta name="theme-color" content="#fcfaf5">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="en" href="${url}">
 <meta property="og:type" content="article">
@@ -73,28 +73,30 @@ export function shell({ guide, page, nav, body, ctx, css, js, site, skyline }) {
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:image" content="${og}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314122b'/%3E%3Cg stroke='%23ffc44d' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M16 5v6M16 21v6M5 16h6M21 16h6M8.2 8.2l4.3 4.3M19.5 19.5l4.3 4.3M8.2 23.8l4.3-4.3M19.5 12.5l4.3-4.3'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preload" href="${ctx.root}../../assets/fonts/fahkwang-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23102932'/%3E%3Cg stroke='%23ffc44d' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M16 5v6M16 21v6M5 16h6M21 16h6M8.2 8.2l4.3 4.3M19.5 19.5l4.3 4.3M8.2 23.8l4.3-4.3M19.5 12.5l4.3-4.3'/%3E%3C/g%3E%3C/svg%3E">
+${ctx.file ? '' : `<link rel="preload" href="${ctx.root}../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>`}
 <link rel="stylesheet" href="${ctx.root}../../assets/system.css?v=${css}">
 <script defer src="${ctx.root}../../assets/site.js?v=${js}"></script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: page.h1 || guide.h1, description: page.description, inLanguage: 'en', dateModified: guide.updated, image: og, mainEntityOfPage: url, author: { '@type': 'Person', name: 'Omri Aviam', url: INSTAGRAM } }).replace(/</g, '\\u003c')}</script>
 </head>
 <body data-page="${page.id || 'home'}">
 <a class="skip" href="#main">Skip to the guide</a>
-<header class="site"><div class="bar">
+<header class="site"><div class="bar wrap">
 <a class="logo" href="${href()}" aria-label="Thailand As Is, guide home">${wordmark}</a>
-<nav aria-label="Guide">${home}<div class="tabs">${nav.map(item).join('')}</div></nav>
-${instagram()}
+<nav aria-label="Guide" class="wide">${home}${nav.map(item).join('')}</nav>
+${home}<details class="chapters"><summary>Menu<span class="sr">, all chapters</span></summary>
+<nav aria-label="Guide chapters">${nav.map(item).join('')}</nav></details>
 </div></header>
 <main id="main">
 ${body}
 </main>
-<footer class="site-foot">${skyline}<div class="foot"><div class="wrap">
-<div class="sign-off"><img src="${ctx.root}../../assets/omri.jpg" width="320" height="320" alt="" loading="lazy"><p>More of Thailand from the road, on Instagram</p>${instagram(HANDLE, 'big-handle')}</div>
+<footer class="site-foot night"><div class="foot wrap">
+<div class="sign-off"><p>More of Thailand from the road, on Instagram</p>${instagram(HANDLE, 'big-handle')}</div>
 <nav aria-label="All pages"><h2>${guide.name}</h2><ul><li>${home}</li>${nav.map(n => `<li>${item(n)}</li>`).join('')}</ul></nav>
 <div class="legal"><a class="logo" href="${href()}" aria-label="Thailand As Is, guide home">${wordmark}</a><p>Updated ${guide.updatedText}. © 2026 Thailand As Is</p></div>
 ${credits(ctx)}
-</div></div></footer>
+${page.id === 'early' ? `<details class="credits"><summary>Further photo references</summary><p>Background material from the earlier guide. These pictures do not confirm the exact boat, seat or performance.</p><ul>${['express','parade','kalayanamit','yodpiman','yodpiman-river','rama3','boatnight'].map(k => {const p=ctx.photos[k];return `<li><a href="${esc(p.src)}">${esc(p.alt)}</a> · ${esc(p.by)}${p.license?` · <a href="${p.url}">${p.license}</a>`:''}</li>`}).join('')}</ul></details>` : ''}
+</div></footer>
 </body>
 </html>
 `

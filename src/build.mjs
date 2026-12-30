@@ -20,24 +20,22 @@ export function hebrew(slug) {
 }
 
 export async function build(slug) {
-  const { guide, pages, fine } = await import(`./${slug}/content.mjs`)
+  const { guide, pages } = await import(`./${slug}/content.mjs`)
   const { layouts, home, onward } = await import(`./${slug}/layouts.mjs`)
-  const { skyline } = await import(`./${slug}/art.mjs`)
   const photos = JSON.parse(read(`src/${slug}/photos.json`))
   const urls = hebrew(slug).nyeLinks
   const css = hash('assets/system.css'), js = hash('assets/site.js')
   const render = page => {
     const ctx = { root: page.id ? '../' : './', file, photos, urls, used: new Set() }
     const ui = helpers(ctx)
-    const priced = !['', 'fireworks', 'city', 'mistakes'].includes(page.id)
     const body = page.id
-      ? layouts[page.id](page, ui, { guide, shared: ctx.root + '../../assets/' }) + (priced ? `<p class="fine wrap">${fine}</p>` : '') + onward(page, pages, ui)
+      ? layouts[page.id](page, ui, { guide, shared: ctx.root + '../../assets/' }) + onward(page, pages, ui)
       : home(guide, pages, ui)
     const dir = `guides/${slug}/${page.id ? page.id + '/' : ''}`
     mkdirSync(repo + dir, { recursive: true })
-    writeFileSync(repo + dir + 'index.html', shell({ guide, page, nav: pages, body, ctx, css, js, site, skyline }).replace(/\n\s+/g, '\n'))
+    writeFileSync(repo + dir + 'index.html', shell({ guide, page, nav: pages, body, ctx, css, js, site }).replace(/\n\s+/g, '\n'))
   }
-  const share = { fireworks: 'bridgeview-1520.webp', city: 'paragon-960.webp', cruises: 'fleet-1448.webp', roofs: 'mahanakhon-1152.webp', parties: 'disco-1086.webp', dinner: 'table-941.webp', early: 'khon-1180.webp', mistakes: 'omri-941.webp' }
+  const share = { fireworks: 'bridgeview-1520.webp', city: 'paragon-960.webp', cruises: 'fleet-1448.webp', roofs: 'mahanakhon-1152.webp', parties: 'disco-1086.webp', dinner: 'table-941.webp', early: 'buddhaisawan-1280.webp', mistakes: 'gate-941.webp' }
   render({ id: '', title: guide.title, description: guide.description, h1: guide.h1, share: 'hero-1500.webp' })
   pages.forEach(p => render({ ...p, share: share[p.id] }))
   return pages.length + 1

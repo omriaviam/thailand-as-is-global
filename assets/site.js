@@ -1,55 +1,185 @@
-// Small extras only. Every page reads and links correctly without this file.
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
-
-// The countdown wheel: one light goes out every second, and the numbers sit in the hub.
+// The static links, text, time ranges and video controls work without this file.
 const clock = document.querySelector('.countdown')
 if (clock) {
-  const until = Date.parse(clock.dataset.until), lights = document.querySelectorAll('.wheel .lights circle')
-  const [d, h, m, s] = clock.querySelectorAll('b')
-  const tick = () => {
-    const left = Math.ceil((until - Date.now()) / 1000)
-    if (left <= 0) { clock.classList.add('done'); lights.forEach(l => l.classList.remove('off')); return clock.querySelector('p').textContent = 'It’s 2027 in Bangkok. Happy New Year.' }
-    const two = n => String(n).padStart(2, '0')
-    d.textContent = Math.floor(left / 86400); d.parentElement.querySelector('i').textContent = left >= 86400 && left < 172800 ? 'day' : 'days'; h.textContent = two(Math.floor(left / 3600) % 24); m.textContent = two(Math.floor(left / 60) % 60); s.textContent = two(left % 60)
-    lights.forEach((l, i) => l.classList.toggle('off', i >= (left % 60 || 60)))
-    setTimeout(tick, 1000 - Date.now() % 1000)
+  const until = Date.parse(clock.dataset.until)
+  const digits = clock.querySelector('.digits')
+  const toggle = clock.querySelector('.toggle')
+  const fallback = clock.querySelector('p')
+  const seconds = clock.querySelector('circle:last-child')
+  const stops = [...document.querySelectorAll('[data-at]')]
+  const showNext = now => {
+    const next = now >= until - 86400000 && stops.find(el => Date.parse(el.dataset.at) > now)
+    for (const el of stops) {
+      if (el === next) el.setAttribute('aria-current','time')
+      else el.removeAttribute('aria-current')
+      el.querySelector('strong').hidden = el !== next
+    }
   }
-  clock.classList.add('live')
+  let timer, paused = false, nextUpdate = 0
+  function tick() {
+    clearTimeout(timer)
+    const now = Date.now()
+    if (now >= nextUpdate) {
+      showNext(now)
+      nextUpdate = now - now % 60000 + 60000
+    }
+    const left = Math.ceil((until - now) / 1000)
+    digits.hidden = paused || left <= 0
+    fallback.hidden = !digits.hidden
+    toggle.hidden = left <= 0
+    if (left <= 0) fallback.textContent = 'It’s 2027 in Bangkok. Happy New Year.'
+    if (!digits.hidden) {
+      const parts = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60]
+      digits.querySelectorAll('b').forEach((el,i) => {
+        const value = String(parts[i]).padStart(i ? 2 : 1,'0')
+        if (el.textContent !== value) el.textContent = value
+      })
+      digits.querySelector('i').textContent = parts[0] === 1 ? 'day' : 'days'
+      seconds.style.strokeDasharray = (left % 60 || 60) + ' 60'
+    }
+    if (!document.hidden && now < Date.parse(stops.at(-1).dataset.at))
+      timer = setTimeout(tick,digits.hidden ? nextUpdate - now : 1000 - now % 1000)
+  }
+  toggle.addEventListener('click',()=>{
+    paused = !paused
+    toggle.textContent = paused ? 'Show timer' : 'Hide timer'
+    tick()
+  })
+  document.addEventListener('visibilitychange',()=>{nextUpdate = 0; tick()})
   tick()
+  const video = document.querySelector('video')
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting) video.pause()
+  }).observe(video)
 }
 
-// On 31 December the timeline marks the stop that comes next in Bangkok.
-const stops = [...document.querySelectorAll('.evening li[data-at]')]
-const next = Date.now() > Date.parse('2026-12-31T00:00:00+07:00') && stops.find(li => Date.parse(li.dataset.at) > Date.now())
-if (next) next.classList.add('next')
-
-// The clip loads when it comes into view, and stays a photo when motion or data is limited.
-const clip = document.querySelector('video[data-src]')
-if (clip && !calm && !navigator.connection?.saveData) {
-  new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return clip.pause()
-    if (!clip.src) clip.src = clip.dataset.src
-    clip.play().catch(() => {})
-  }).observe(clip)
+const header = document.querySelector('.site')
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => document.documentElement.style.setProperty('--bar-height',header.offsetHeight+'px')).observe(header)
 }
-
-// Rooftops: the lift follows you, and the lights come on at the floor you are reading.
+const menu = document.querySelector('.chapters')
 const lift = document.querySelector('.lift')
+const button = lift?.querySelector('button')
+function closePanels() {
+  menu.open = false
+  button?.setAttribute('aria-expanded','false')
+}
+document.addEventListener('keydown',event=>{
+  if (event.key !== 'Escape') return
+  if (menu.open) menu.querySelector('summary').focus()
+  else if (button?.getAttribute('aria-expanded') === 'true') button.focus()
+  closePanels()
+})
+document.addEventListener('click',event=>{
+  if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false
+  if (lift && (!lift.contains(event.target) || event.target.closest('a'))) button.setAttribute('aria-expanded','false')
+})
+document.addEventListener('focusin',event=>{
+  if (!menu.contains(event.target)) menu.open=false
+  if (lift && !lift.contains(event.target)) button.setAttribute('aria-expanded','false')
+})
 if (lift) {
-  const show = lift.querySelector('.display b'), list = lift.querySelector('ul')
-  const floors = new Map([...lift.querySelectorAll('ul a')].map(a => [document.querySelector(a.hash), a]))
-  document.querySelector('.floors').classList.add('dark')
-  const io = new IntersectionObserver(all => {
-    const e = all.find(e => e.isIntersecting)
-    if (!e) return
-    floors.forEach((a, el) => { el.classList.toggle('lit', el === e.target); a.toggleAttribute('aria-current', el === e.target) })
-    const a = floors.get(e.target)
-    show.textContent = a.firstChild.textContent
-    list.scrollTo({ left: a.offsetLeft - list.clientWidth / 2 + a.offsetWidth / 2 })
-  }, { rootMargin: '-45% 0px -54% 0px' })
-  floors.forEach((a, el) => io.observe(el))
+  const links = [...lift.querySelectorAll('a')]
+  for (const link of links) link.addEventListener('click',()=>{
+    const target = document.querySelector(link.hash)
+    target.tabIndex = -1
+    target.focus({preventScroll:true})
+  })
+  const floors = links.map(link=>document.querySelector(link.hash))
+  button.hidden = false
+  button.addEventListener('click',()=>{
+    button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded') !== 'true'))
+  })
+  let current = -1, queued = false
+  function update() {
+    queued = false
+    const line = Math.max(88,innerHeight * .33)
+    const index = Math.max(0,floors.findLastIndex(el=>el.getBoundingClientRect().top <= line))
+    if (index === current) return
+    if (current >= 0) {
+      links[current].removeAttribute('aria-current')
+      floors[current].classList.remove('lit')
+    }
+    links[index].setAttribute('aria-current','location')
+    floors[index].classList.add('lit')
+    button.textContent = 'Floor ' + links[index].textContent
+    current = index
+  }
+  function queue() {
+    if (!queued) requestAnimationFrame(update)
+    queued = true
+  }
+  addEventListener('scroll',queue,{passive:true})
+  addEventListener('resize',queue)
+  document.fonts.ready.then(queue)
+  update()
+}
+const compare = document.querySelector('.compare')
+if (compare) {
+  const picks = [...compare.querySelectorAll('select')]
+  const refresh = () => {
+    for (const select of picks) {
+      const other = picks.find(el => el !== select)
+      for (const option of select.options) option.disabled = option.value === other.value
+    }
+    for (const {row,cells} of rows) {
+      cells.forEach(el => el.hidden = true)
+      for (const select of picks) {
+        const cell = cells[Number(select.value)]
+        cell.hidden = false
+        row.append(cell)
+      }
+    }
+    compare.querySelector('output').textContent = picks.map(el=>el.selectedOptions[0].textContent).join(' and ')
+  }
+  const rows = [...compare.querySelectorAll('tr')].map(row=>({row,cells:[...row.cells].slice(1)}))
+  compare.addEventListener('change',refresh)
+  compare.hidden = false
+  refresh()
 }
 
-// Small screens: keep the current page in view in the bottom bar.
-const here = document.querySelector('.tabs [aria-current]')
-if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.clientWidth / 2 + here.offsetWidth / 2
+const filter = document.querySelector('.filter')
+if (filter) {
+  const select = filter.querySelector('select')
+  const items = [...document.querySelectorAll('.schedule a')]
+  const apply = ()=>{
+    let count=0
+    for (const a of items) {
+      const end = Number(a.dataset.end)
+      const show = {all:true,late:end>24,dawn:end===30,unknown:!end}[select.value]
+      a.hidden = document.querySelector(a.hash).hidden = !show
+      if (show) count++
+    }
+    document.querySelector('.lineup > figure').hidden = select.value !== 'all'
+    filter.querySelector('output').value = count + ' of ' + items.length
+  }
+  select.addEventListener('change',apply)
+  filter.hidden = false
+  apply()
+}
+function showTarget() {
+  const target = document.querySelector('.lineup article:target')
+  if (!target) return
+  if (target.hidden) {
+    filter.querySelector('select').value='all'
+    filter.querySelector('select').dispatchEvent(new Event('change'))
+    target.scrollIntoView()
+  }
+  target.querySelector('details').open = true
+}
+addEventListener('hashchange',showTarget)
+showTarget()
+
+ 
+// Interactions are usable without this one-time entrance effect.
+if (window.matchMedia('(prefers-reduced-motion:no-preference)').matches && 'IntersectionObserver' in window) {
+  const entrance = new IntersectionObserver(entries => {
+    for (const item of entries) {
+      if (item.isIntersecting) {
+        item.target.classList.add('revealed')
+        entrance.unobserve(item.target)
+      }
+    }
+  }, {rootMargin:'0px 0px -4% 0px'})
+  document.querySelectorAll('.evening li, .floors article, .plan, .marquee, .schedule a').forEach(el => entrance.observe(el))
+}
