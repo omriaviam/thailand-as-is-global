@@ -47,42 +47,6 @@
   "url": "https://creativecommons.org/licenses/by-sa/4.0",
   "src": "https://commons.wikimedia.org/wiki/File:Centralworld2020.jpg"
  },
- "card-cruises": {
-  "w": [
-   360,
-   720
-  ],
-  "h": 720,
-  "alt": "Dozens of lit-up boats on the river under New Year fireworks",
-  "by": "PEAK99",
-  "license": "CC BY 3.0",
-  "url": "https://creativecommons.org/licenses/by/3.0",
-  "src": "https://commons.wikimedia.org/wiki/File:Fireworks_in_Bangkok_Thailand_2019_06.jpg"
- },
- "card-roofs": {
-  "w": [
-   360,
-   720
-  ],
-  "h": 720,
-  "alt": "People dancing on an open rooftop above the lights of Bangkok"
- },
- "card-parties": {
-  "w": [
-   360,
-   720
-  ],
-  "h": 720,
-  "alt": "A giant mirror ball and neon tubes above a New Year’s Eve crowd"
- },
- "card-dinner": {
-  "w": [
-   360,
-   720
-  ],
-  "h": 720,
-  "alt": "A long table with flowers and candles, facing fireworks over the river"
- },
  "card-early": {
   "w": [
    360,
@@ -94,14 +58,6 @@
   "license": "CC BY-SA 4.0",
   "url": "https://creativecommons.org/licenses/by-sa/4.0",
   "src": "https://commons.wikimedia.org/wiki/File:Khon_at_Celebration_of_Coronation_of_King_Rama_X_at_Sanam_luang_by_Trisorn_Triboon.png"
- },
- "card-mistakes": {
-  "w": [
-   360,
-   720
-  ],
-  "h": 720,
-  "alt": "Omri in a motorbike helmet, stuck in traffic near ICONSIAM"
  },
  "bridgeview": {
   "w": [
@@ -307,26 +263,6 @@
   "url": "https://creativecommons.org/licenses/by/2.0",
   "src": "https://commons.wikimedia.org/wiki/File:4Y1A1255_Bangkok_(33164950450).jpg"
  },
- "icview": {
-  "w": [
-   480,
-   1080
-  ],
-  "h": 1350,
-  "alt": "Fireworks and lit-up boats on the river, seen from a terrace at ICONSIAM"
- },
- "rivercity": {
-  "w": [
-   480,
-   1018
-  ],
-  "h": 1272,
-  "alt": "River City Bangkok seen from the river",
-  "by": "River City Bangkok",
-  "license": "CC BY-SA 4.0",
-  "url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "src": "https://commons.wikimedia.org/wiki/File:River_City_Aerial_02.jpg"
- },
  "party": {
   "w": [
    480,
@@ -350,30 +286,6 @@
   ],
   "h": 1280,
   "alt": "A giant mirror ball and neon tubes above a New Year’s Eve crowd"
- },
- "khaosan": {
-  "w": [
-   640,
-   1280
-  ],
-  "h": 853,
-  "alt": "Busy tables outside a bar near Khao San Road at night",
-  "by": "Mr.Peerapong Prasutr",
-  "license": "CC BY-SA 4.0",
-  "url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "src": "https://commons.wikimedia.org/wiki/File:Bangkok_Khaosan2.jpg"
- },
- "centara": {
-  "w": [
-   640,
-   1280
-  ],
-  "h": 853,
-  "alt": "Centara Grand towering over centralwOrld at night",
-  "by": "DvTor8303",
-  "license": "CC0",
-  "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Centara_Grand_at_CentralWorld_at_night_20261105.jpg"
  },
  "table": {
   "w": [
@@ -406,18 +318,6 @@
   "license": "CC BY-SA 4.0",
   "url": "https://creativecommons.org/licenses/by-sa/4.0",
   "src": "https://commons.wikimedia.org/wiki/File:Khon_at_Celebration_of_Coronation_of_King_Rama_X_at_Sanam_luang_by_Trisorn_Triboon.png"
- },
- "kalayanamit": {
-  "w": [
-   640,
-   1230
-  ],
-  "h": 922,
-  "alt": "A river ferry passing Wat Kalayanamit at sunset",
-  "by": "Nik Cyclist from Bangkok",
-  "license": "CC BY 2.0",
-  "url": "https://creativecommons.org/licenses/by/2.0",
-  "src": "https://commons.wikimedia.org/wiki/File:Ferry_and_Wat_Kanlayanamit_(8257519775).jpg"
  },
  "muaythai": {
   "w": [
@@ -587,40 +487,12 @@
   "url": "https://creativecommons.org/licenses/by-sa/4.0",
   "src": "https://commons.wikimedia.org/wiki/File:Hall_of_the_Hua_Lamphong_Railway_Station.jpg"
  },
- "yodpiman": {
+ "beach": {
   "w": [
-   640,
-   1280
+   560,
+   1122
   ],
-  "h": 960,
-  "alt": "Yodpiman River Walk from the river at sunset",
-  "by": "Tris T7",
-  "license": "CC BY 3.0",
-  "url": "https://creativecommons.org/licenses/by/3.0",
-  "src": "https://commons.wikimedia.org/wiki/File:%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%B2_Choapraya_River_of_Thailand_Photographed_by_Trisorn_Triboon-52.jpg"
- },
- "yodpiman-river": {
-  "w": [
-   640,
-   1280
-  ],
-  "h": 960,
-  "alt": "Yodpiman River Walk seen across the Chao Phraya",
-  "by": "Chainwit.",
-  "license": "CC BY-SA 4.0",
-  "url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "src": "https://commons.wikimedia.org/wiki/File:2022_January_-_Yodpiman_Riverwalk.jpg"
- },
- "rama3": {
-  "w": [
-   640,
-   1280
-  ],
-  "h": 960,
-  "alt": "Terminal 21 Rama 3 beside the main road",
-  "by": "Reversemos.sapanaht",
-  "license": "CC BY-SA 4.0",
-  "url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "src": "https://commons.wikimedia.org/wiki/File:Rama_III_Road_and_Terminal_21_Rama_III.jpg"
+  "h": 1200,
+  "alt": "Omri on a beach, lifting a pair of sunglasses"
  }
 }

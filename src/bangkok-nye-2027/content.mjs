@@ -43,7 +43,7 @@ export const guide = {
 
 export const pages = [
   {
-    id: 'fireworks', label: 'Fireworks', caption: 'Free places to watch', tint: 'marigold',
+    id: 'fireworks', label: 'Fireworks', caption: 'Free places to watch',
     h1: "Where to watch Bangkok’s New Year fireworks for free",
     title: "Bangkok New Year’s Eve fireworks 2027: six free places to watch",
     description: 'Six free places to watch the fireworks in Bangkok on 31 December 2026, when to get there, and which side of Taksin Bridge has the view.',
@@ -74,7 +74,7 @@ export const pages = [
     crossing: ['Need to cross the river?', 'From 23:20 until the fireworks end nothing crosses between Wat Thong Thammachat and Taksin Bridge, not even the ferries. Get to your side well before that.', 'More about the crossing'],
   },
   {
-    id: 'city', label: 'In the city', caption: 'Concerts, markets and ceremonies', tint: 'lotus',
+    id: 'city', label: 'In the city', caption: 'Concerts, markets and ceremonies',
     h1: 'Countdowns around the city',
     title: "New Year’s Eve countdowns in Bangkok 2027: concerts, markets and temples",
     description: 'centralwOrld, Siam Square, Parc Paragon, Asiatique, a party around a real aeroplane and midnight prayers at Bangkok’s temples. Times and entry for 31 December 2026.',
@@ -116,7 +116,7 @@ export const pages = [
     ],
   },
   {
-    id: 'cruises', label: 'River cruises', caption: 'Still sailing at midnight', tint: 'celadon',
+    id: 'cruises', label: 'River cruises', caption: 'Still sailing at midnight',
     h1: 'On the river at midnight',
     title: "Bangkok New Year’s Eve cruises 2027: how to pick a boat for midnight",
     description: 'Countdown cruises on the Chao Phraya on 31 December 2026: which seats were still open, departure times, piers, return times and prices.',
@@ -144,7 +144,7 @@ export const pages = [
     sooner: ['Happy to be back before midnight?', 'Four dinner cruises leave between 17:00 and 18:15 and cost far less.', 'early', 'e99', 'See the dinner cruises'],
   },
   {
-    id: 'roofs', label: 'Rooftops', caption: 'From the 5th floor to the 74th', tint: 'mist',
+    id: 'roofs', label: 'Rooftops', caption: 'From the 5th floor to the 74th',
     h1: 'Ten rooftops, from the top down',
     title: "Bangkok rooftop bars on New Year’s Eve 2027: prices, floors and tickets",
     description: 'Ten rooftops and viewpoints for 31 December 2026, from the 5th floor to the 74th, with prices, ticket status, dress codes and entry ages.',
@@ -185,7 +185,7 @@ export const pages = [
     sold: ['Already full', '<b>Valia Bangkok</b> has sold every package, standing included, so all you can do is wait for cancellations. The tables at <b>King Power Mahanakhon</b> and the terrace table at <b>Aesop’s</b> have gone too.'],
   },
   {
-    id: 'parties', label: 'Parties', caption: 'Clubs, pools and Fatboy Slim', tint: 'lotus',
+    id: 'parties', label: 'Parties', caption: 'Clubs, pools and Fatboy Slim',
     h1: 'Where to dance into 2027',
     title: "Bangkok New Year’s Eve parties 2027: clubs, pools and Fatboy Slim",
     description: 'New Year’s Eve parties in Bangkok on 31 December 2026: Fatboy Slim, the White Party, a Latin cabaret, techno by a pool and clubs open until 06:00. Prices and entry ages.',
@@ -239,7 +239,7 @@ export const pages = [
     ],
   },
   {
-    id: 'dinner', label: 'Dinner', caption: 'À la carte to a grand ball', tint: 'marigold',
+    id: 'dinner', label: 'Dinner', caption: 'À la carte to a grand ball',
     h1: "A table for New Year’s Eve",
     title: "New Year’s Eve dinner in Bangkok 2027: buffets, live music and a ball",
     description: 'Dinner in Bangkok on 31 December 2026, from à la carte with no cover charge to a riverside buffet and a hotel ball. Prices, hours and how to book.',
@@ -270,7 +270,7 @@ export const pages = [
     sold: ['Already full', 'The restaurant ship <b>Sirimahannop</b>, and the poolside gala at <b>Shangri-La Bangkok</b>.'],
   },
   {
-    id: 'early', label: 'Before midnight', caption: 'Parades, khon and dinner cruises', tint: 'marigold',
+    id: 'early', label: 'Before midnight', caption: 'Parades, khon and dinner cruises',
     h1: 'When you’d rather not wait for midnight',
     title: "New Year’s Eve in Bangkok with kids, or before midnight",
     description: 'A Harry Potter train, a parade at 13:00, a masked khon show, dinner cruises, Muay Thai and a children’s countdown at 20:00. Bangkok on 31 December 2026 without the late night.',
@@ -309,7 +309,7 @@ export const pages = [
     ],
   },
   {
-    id: 'mistakes', label: 'Mistakes', caption: '8 to avoid on the night', tint: 'celadon',
+    id: 'mistakes', label: 'Mistakes', caption: '8 to avoid on the night',
     h1: "8 New Year’s Eve mistakes to avoid in Bangkok",
     title: "8 New Year’s Eve mistakes to avoid in Bangkok",
     description: 'What to do before you set out, what to check before you pay and how to get back to your hotel after midnight on New Year’s Eve in Bangkok.',
