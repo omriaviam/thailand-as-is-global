@@ -1,9 +1,10 @@
-// Builds the guides as plain HTML. No dependencies: node src/build.mjs
+// Builds the English guides as plain HTML. No dependencies: node src/build.mjs
 // FLAT=1 writes links with index.html at the end, for hosts and file viewers that don't resolve folders.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { shell, helpers, onward } from './ui.mjs'
+import vm from 'node:vm'
+import { shell, helpers } from './ui.mjs'
 
 export const repo = fileURLToPath(new URL('../', import.meta.url))
 const site = 'https://omriaviam.github.io/thailand-as-is-global/'
@@ -11,25 +12,32 @@ const file = process.env.FLAT ? 'index.html' : ''
 const read = p => readFileSync(repo + p, 'utf8')
 const hash = p => createHash('sha256').update(readFileSync(repo + p)).digest('hex').slice(0, 10)
 
+/** Booking and map links, and the Hebrew facts, from a copy of the Hebrew guide’s data. */
+export function hebrew(slug) {
+  const box = { TAI: {} }
+  vm.runInNewContext(read(`src/${slug}/hebrew/data.js`) + read(`src/${slug}/hebrew/mistakes.js`), box)
+  return box.TAI
+}
+
 export async function build(slug) {
   const { guide, pages, fine } = await import(`./${slug}/content.mjs`)
-  const { layouts, home } = await import(`./${slug}/layouts.mjs`)
+  const { layouts, home, onward } = await import(`./${slug}/layouts.mjs`)
   const photos = JSON.parse(read(`src/${slug}/photos.json`))
-  const urls = JSON.parse(read(`src/${slug}/links.json`))
+  const urls = hebrew(slug).nyeLinks
   const css = hash('assets/system.css'), js = hash('assets/site.js')
   const render = page => {
     const ctx = { root: page.id ? '../' : './', file, photos, urls, used: new Set() }
     const ui = helpers(ctx)
     const priced = !['', 'fireworks', 'city', 'mistakes'].includes(page.id)
     const body = page.id
-      ? layouts[page.id](page, ui, { guide, shared: ctx.root + '../../assets/' }) + (priced ? `<p class="fine wrap"><span>${fine}</span></p>` : '') + onward(page, ui)
+      ? layouts[page.id](page, ui, { guide, shared: ctx.root + '../../assets/' }) + (priced ? `<p class="fine wrap">${fine}</p>` : '') + onward(page, pages, ui)
       : home(guide, pages, ui)
     const dir = `guides/${slug}/${page.id ? page.id + '/' : ''}`
     mkdirSync(repo + dir, { recursive: true })
     writeFileSync(repo + dir + 'index.html', shell({ guide, page, nav: pages, body, ctx, css, js, site }).replace(/\n\s+/g, '\n'))
   }
-  const share = { fireworks: 'red-2400.webp', city: 'paragon-960.webp', cruises: 'fleet-1672.webp', roofs: 'rooftop-1080.webp', parties: 'disco-960.webp', dinner: 'table-941.webp', early: 'khon-1180.webp', mistakes: 'cover-mistakes-1400.webp' }
-  render({ id: '', title: guide.title, description: guide.description, h1: guide.h1, over: true, share: 'hero-2400.webp' })
+  const share = { fireworks: 'bridgeview-1520.webp', city: 'paragon-960.webp', cruises: 'fleet-1672.webp', roofs: 'mahanakhon-1152.webp', parties: 'disco-960.webp', dinner: 'table-941.webp', early: 'khon-1180.webp', mistakes: 'omri-941.webp' }
+  render({ id: '', title: guide.title, description: guide.description, h1: guide.h1, tint: 'lotus', share: 'hero-1500.webp' })
   pages.forEach(p => render({ ...p, share: share[p.id] }))
   return pages.length + 1
 }

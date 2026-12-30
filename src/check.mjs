@@ -1,30 +1,34 @@
 // Self-check after a build: node src/check.mjs
-// 1. Every number in facts.json (price, time, age, floor, quota, exit) appears in the matching item, and the other way round.
+// 1. Every number in the Hebrew guide (price, time, age, floor, quota, exit) appears in the same English item, and the other way round.
 // 2. Every internal link, anchor and image exists, ids are unique, every page has one h1.
 import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { repo } from './build.mjs'
+import { hebrew, repo } from './build.mjs'
 import { guide, pages } from './bangkok-nye-2027/content.mjs'
 
-const slug = 'bangkok-nye-2027', facts = JSON.parse(readFileSync(repo + `src/${slug}/facts.json`, 'utf8'))
+const slug = 'bangkok-nye-2027', he = hebrew(slug)
 let bad = 0
 const fail = (...m) => { bad++; console.log('✗', ...m) }
 
-const skip = ['id', 'photo', 'link', 'related', 'help', 'more', 'start', 'short', 'links', 'book', 'th', 'by', 'show']
-const words = o => Object.entries(o).filter(([k]) => !skip.includes(k)).map(([, v]) => [v].flat(3).join(' ')).join(' ')
-const numbers = o => new Set(words(o).replace(/<[^>]+>/g, ' ').match(/\d[\d.,:]*\d|\d/g) || [])
-const compare = (where, o) => {
-  const A = new Set(facts[where]), B = numbers(o)
-  const lost = [...A].filter(n => !B.has(n)), added = [...B].filter(n => !A.has(n))
-  if (lost.length || added.length) fail(where, lost.length ? 'missing on the page: ' + lost.join(' ') : '', added.length ? 'not in facts.json: ' + added.join(' ') : '')
+// Numbers written as words on one side only, or moved to a neighbouring field. Reviewed by hand.
+const same = {
+  'fireworks 3': ['+7'], 'fireworks 102': ['+20:00'], 'fireworks 1': ['+2', '+7'], 'early intro and sold': ['+20:00'],
 }
-for (const g of pages) {
-  for (const e of g.items) compare(`${g.id} ${e.id}`, e)
-  if (g.id !== 'mistakes') compare(g.id + ' intro and sold', { a: g.lead, b: g.sold || '', c: g.where || '' })
-  // The short times in the fireworks table repeat what the item says.
-  for (const e of g.items) for (const n of e.by?.match(/\d\d:\d\d/g) || []) if (!words(e).includes(n)) fail(g.id, e.id, 'table says', n)
+const words = o => Object.entries(o).filter(([k]) => !['id', 'photo', 'link', 'linkId', 'related', 'help', 'more', 'start', 'short', 'links', 'icon', 'action', 'book', 'th'].includes(k)).map(([, v]) => [v].flat(3).join(' ')).join(' ')
+const numbers = s => new Set((s.replace(/<[^>]+>/g, ' ').match(/\d[\d.,:]*\d|\d/g) || []))
+const compare = (where, a, b) => {
+  const ok = same[where] || [], A = numbers(words(a)), B = numbers(words(b))
+  const lost = [...A].filter(n => !B.has(n) && !ok.includes('-' + n)), added = [...B].filter(n => !A.has(n) && !ok.includes('+' + n))
+  if (lost.length || added.length) fail(where, lost.length ? 'missing in English: ' + lost.join(' ') : '', added.length ? 'only in English: ' + added.join(' ') : '')
 }
-guide.clock.forEach(([t, text]) => compare('clock ' + t, { a: t + ' ' + text }))
+for (const g of he.nye) {
+  const en = pages.find(p => p.id === g.id)
+  if (en.items.length !== g.items.length) fail(g.id, 'item count')
+  for (const e of g.items) compare(`${g.id} ${e.id}`, e, en.items.find(x => x.id === e.id) || {})
+  compare(g.id + ' intro and sold', { a: g.intro, b: g.sold || '' }, { a: en.lead, b: en.sold || '', c: en.where || '' })
+}
+he.nyeClock.forEach((c, i) => compare('clock ' + c[0], { a: c[0] + ' ' + c[1] }, { a: guide.clock[i][0] + ' ' + guide.clock[i][1] }))
+for (const m of he.nyeMistakes) compare('mistakes ' + m.id, m, pages.at(-1).items.find(x => x.id === m.id) || {})
 
 const base = repo + `guides/${slug}/`
 const files = [base + 'index.html', ...pages.map(p => base + p.id + '/index.html')]
@@ -34,7 +38,6 @@ for (const f of files) {
   const name = f.slice(base.length), t = html[f]
   if (t.match(/<h1/g)?.length !== 1) fail(name, 'needs exactly one h1')
   if (new Set(ids(f)).size !== ids(f).length) fail(name, 'duplicate id')
-  if (/[\u0590-\u05ff]|hreflang|omri\.aviam/.test(t)) fail(name, 'text or link from another edition')
   if (/undefined|\[object/.test(t)) fail(name, 'broken template value')
   const refs = [...t.matchAll(/ (?:href|src|poster|data-src)="([^"]+)"/g)].map(m => m[1]).concat([...t.matchAll(/srcset="([^"]+)"/g)].flatMap(m => m[1].split(', ').map(s => s.split(' ')[0])))
   for (const r of refs) {

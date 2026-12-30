@@ -1,7 +1,5 @@
-// All the text of the Bangkok New Year’s Eve guide. Links are in links.json, by id: b = booking, m = map.
-// book / more / related / help: button labels. th: the place name in Thai script, to show a driver.
-// over: the page opens on a full-width dark photo, so the header lies on top of it. bar: header colour on the other pages, for the phone's status bar.
-// next: the page to suggest at the end: id, title, text, button.
+// English copy for the Bangkok New Year’s Eve guide. Links come from the Hebrew data.js by id, so a booking URL is only ever edited there.
+// id: same id as the Hebrew item. book / more / related / help: button labels. th: the place name in Thai script, to show a driver.
 
 export const guide = {
   slug: 'bangkok-nye-2027',
@@ -16,14 +14,13 @@ export const guide = {
   choose: 'How do you want to spend the night?',
   omri: {
     hello: "Hi, I'm Omri",
-    short: 'I run Thailand As Is. Last New Year’s Eve I reached ICONSIAM at 21:00 and couldn’t get onto the plaza, so this page starts with the places where you don’t need to.',
+    short: 'I run Thailand As Is. Last New Year’s Eve I reached ICONSIAM at 21:00 and couldn’t get onto the plaza, so I start with how to get in.',
     title: 'I got there at 21:00. It was already closed.',
     text: [
       'Last New Year’s Eve I arrived at ICONSIAM at 21:00, and they had stopped letting people into the outdoor plaza. That’s me on a motorbike in the jam nearby.',
       'A lot of this night is decided hours earlier: a queue number you didn’t know about, a dinner cruise that docks before the fireworks, the wrong bank of a river that has just closed. Here are eight mistakes to avoid.',
     ],
     link: 'Read the 8 mistakes',
-    caption: 'Just after midnight, from the road outside.',
   },
   clockTitle: 'The evening by the clock',
   clock: [
@@ -31,7 +28,7 @@ export const guide = {
     ['15:00', 'ICONSIAM stops giving out queue numbers for the river plaza. If the places run out, it stops sooner.', 'mistakes', 'iconsiam', 'How entry works'],
     ['17:00', 'Gates open at centralwOrld for people who registered and have a coupon.', 'city', 'e78', 'Street parties'],
     ['20:00', 'Children count down to an early New Year at EmQuartier.', 'early', 'e4', 'Before midnight'],
-    ['23:20', 'Boats stop near ICONSIAM, ferries included. Be on your side of the river before then.', 'mistakes', 'crossing', 'Crossing the river'],
+    ['23:20', 'Boats stop near ICONSIAM, ferries included. Be on the right bank before then.', 'mistakes', 'crossing', 'Crossing the river'],
     ['00:00', 'Happy New Year'],
     ['02:00', 'The last trains leave around now, depending on the line and station.', 'mistakes', 'return', 'Getting home'],
   ],
@@ -46,29 +43,28 @@ export const guide = {
 
 export const pages = [
   {
-    id: 'fireworks', label: 'Fireworks', caption: 'Free places to watch',
-    over: true, next: ['cruises', 'Rather be out on the water?', 'Five boats with places left are still sailing at midnight.', 'See the cruises'],
+    id: 'fireworks', label: 'Fireworks', caption: 'Free places to watch', tint: 'marigold',
     h1: "Where to watch Bangkok’s New Year fireworks for free",
     title: "Bangkok New Year’s Eve fireworks 2027: six free places to watch",
     description: 'Six free places to watch the fireworks in Bangkok on 31 December 2026, when to get there, and which side of Taksin Bridge has the view.',
     lead: 'You don’t need to get inside ICONSIAM to see its fireworks. If the footpath is open, walk up onto Taksin Bridge. There are separate shows near Khao San Road, on Sukhumvit and in the centre of town. The arrival times are my own advice, and any of these places may close when it’s full.',
     items: [
-      { id: 2, show: 'Its own drones and fireworks', by: 'By 20:00', photo: 'onebangkok', name: 'One Bangkok Park', th: 'วัน แบงค็อก', area: 'City centre', time: 'From 17:00', price: 'Free', status: 'Free entry to the public area',
+      { id: 2, photo: 'onebangkok', name: 'One Bangkok Park', th: 'วัน แบงค็อก', area: 'City centre', time: 'From 17:00', price: 'Free', status: 'Free entry to the public area',
         text: 'Drones and fireworks go up all around the park at 23:50. Look for an open spot in the middle of the plaza, well away from the towers. The area right in front of the stage is kept for people with passes.',
         tip: 'Try to be here by 20:00. From MRT Lumphini take Exit 1 and walk through level B1 of the Parade building.', book: 'See the programme' },
-      { id: 129, show: 'The city’s show on the river', by: 'By 20:00', photo: 'fortress', name: 'Santi Chai Prakan Park', th: 'สวนสันติชัยปราการ', area: 'Near Khao San Road', time: 'From 17:00', price: 'Free', status: 'City event, open to everyone',
+      { id: 129, photo: 'fortress', name: 'Santi Chai Prakan Park', th: 'สวนสันติชัยปราการ', area: 'Near Khao San Road', time: 'From 17:00', price: 'Free', status: 'City event, open to everyone',
         text: 'The city puts a stage on the river beside Phra Sumen Fort and fires the display from the middle of the water. The countdown starts at 23:50 and the show on stage goes on after midnight. This is a different show from the one at ICONSIAM.',
         tip: 'Try to be here by 20:00. You can walk from Khao San Road or take the city’s free shuttle bus from MRT Sam Yot.' },
-      { id: 3, show: 'Its own fireworks, and live music', by: 'From 17:00', photo: 'asiatique', name: 'Asiatique', th: 'เอเชียทีค เดอะ ริเวอร์ฟร้อนท์', area: 'Under the Ferris wheel', time: 'From 17:00', price: 'Free', status: 'The complex has its own midnight show',
+      { id: 3, photo: 'asiatique', name: 'Asiatique', th: 'เอเชียทีค เดอะ ริเวอร์ฟร้อนท์', area: 'Under the Ferris wheel', time: 'From 17:00', price: 'Free', status: 'The complex has its own midnight show',
         text: 'Come here if you want live music and fireworks in one place. Find an open stretch of the promenade, away from the queues for the cruise boats. Asiatique fires its own display, so don’t count on seeing ICONSIAM’s from here.',
         tip: 'The free shuttle boat runs from Sathorn Pier from 16:00. Leave early, because entry depends on the crowd.', related: ['city', 'e3', 'Bands and shuttle boat'] },
-      { id: 102, show: 'Drones and fireworks over the malls', by: 'From 17:00', link: 4, photo: 'emdistrict', name: 'EM District', th: 'เอ็มดิสทริค', area: 'Drones over Sukhumvit', time: '17:00–00:00', price: 'Free', status: 'Watch from the public area',
+      { id: 102, link: 4, photo: 'emdistrict', name: 'EM District', th: 'เอ็มดิสทริค', area: 'Drones over Sukhumvit', time: '17:00–00:00', price: 'Free', status: 'Watch from the public area',
         text: 'If you’re staying around BTS Phrom Phong you barely have to move. There are performances through the evening, then drones and fireworks above the malls at midnight. The children’s countdown at 20:00 is a separate event.',
         tip: 'The map takes you to the plaza where it all happens. Find a spot with open sky, and don’t rely on Benjasiri Park being open at midnight.', book: 'See the programme', related: ['early', 'e4', 'The children’s countdown'] },
-      { id: 128, show: 'The ICONSIAM fireworks', by: 'By 21:00', photo: 'taksin', name: 'Taksin Bridge', th: 'สะพานตากสิน', area: 'Facing the ICONSIAM fireworks', time: 'Arrive by 21:00', price: 'Free', status: 'Only if the footpath is open',
+      { id: 128, photo: 'taksin', name: 'Taksin Bridge', th: 'สะพานตากสิน', area: 'Facing the ICONSIAM fireworks', time: 'Arrive by 21:00', price: 'Free', status: 'Only if the footpath is open',
         text: 'The bridge is on ICONSIAM’s own list of viewpoints. From BTS Saphan Taksin climb the stairs to the northern footpath and aim for the middle of the bridge, slightly towards the Bang Rak side. On the southern side the train line blocks the view.',
         tip: 'The map pin marks the spot on the footpath. Come on foot, leave room for people to pass and stay off the road. Police can close the bridge when it gets crowded.' },
-      { id: 1, show: 'The ICONSIAM fireworks and concert', by: 'Before 10:00', photo: 'iconsiam', name: 'ICONSIAM', th: 'ไอคอนสยาม', area: 'River Park', time: 'Queue numbers 10:00–15:00', price: 'Free', status: '1,300 standing places on the river',
+      { id: 1, photo: 'iconsiam', name: 'ICONSIAM', th: 'ไอคอนสยาม', area: 'River Park', time: 'Queue numbers 10:00–15:00', price: 'Free', status: '1,300 standing places on the river',
         text: 'To get into River Park you first collect a number near Bodhi Tree Plaza on the ground floor, then swap it for a sticker on the 7th floor at 16:30. Be there before 10:00, because the numbers can go early.',
         tip: 'There are another 1,500 places on the 2nd floor. Those stickers are given out on the 7th floor from 15:30 to 19:00. You see the fireworks from there and watch the concert on screens.', book: 'Entry rules', help: ['iconsiam', 'How to get a sticker'] },
     ],
@@ -78,8 +74,7 @@ export const pages = [
     crossing: ['Need to cross the river?', 'From 23:20 until the fireworks end nothing crosses between Wat Thong Thammachat and Taksin Bridge, not even the ferries. Get to your side well before that.', 'More about the crossing'],
   },
   {
-    id: 'city', label: 'In the city', caption: 'Free street parties', bar: '#f4c2cc',
-    next: ['fireworks', 'Here for the fireworks more than the bands?', 'Six free places to watch from, and when to be at each one.', 'Compare the free spots'],
+    id: 'city', label: 'In the city', caption: 'Free street parties', tint: 'lotus',
     h1: 'Free countdowns around the city',
     title: "Free New Year’s Eve countdowns in Bangkok 2027",
     description: 'centralwOrld, Siam Square, Parc Paragon, Asiatique, a milk party at Samyan and midnight prayers at the Golden Mount. All free on 31 December 2026.',
@@ -106,12 +101,11 @@ export const pages = [
     ],
   },
   {
-    id: 'cruises', label: 'River cruises', caption: 'Still sailing at midnight',
-    over: true, next: ['roofs', 'Prefer solid ground?', 'Ten rooftops with places left, from the 74th floor down to the 5th.', 'See the rooftops'],
+    id: 'cruises', label: 'River cruises', caption: 'Still sailing at midnight', tint: 'celadon',
     h1: 'On the river at midnight',
     title: "Bangkok New Year’s Eve cruises 2027: five boats still sailing at midnight",
     description: 'Five countdown cruises on the Chao Phraya on 31 December 2026 with places left: departure times, piers, return times and prices.',
-    lead: 'All five of these boats are still on the water after midnight. The booking links are already set to 31 December. In the list, choose the sailing marked Countdown that matches the time and pier shown here. There are no refunds if you cancel.',
+    lead: 'All five of these boats are still on the water after midnight. The links open on 31 December. In the list, choose the sailing marked Countdown that matches the time and pier shown here. There are no refunds if you cancel.',
     help: ['cruise', 'How to spot the right sailing'],
     items: [
       { id: 31, name: 'Luxury White', area: 'Asiatique, boats 1 and 3', th: 'เอเชียทีค เดอะ ริเวอร์ฟร้อนท์', price: '฿4,500',
@@ -144,8 +138,7 @@ export const pages = [
     sold: ['Already full', '14 of the 20 countdown cruises on the seller’s board are full, Riverside Kinlen among them. On every boat listed there the rooftop and bow seats have gone. Shangri-La’s Horizon Cruise is full too.', 'See what’s left, boat by boat'],
   },
   {
-    id: 'roofs', label: 'Rooftops', caption: 'From the 5th floor to the 74th', bar: '#0b2126',
-    next: ['parties', 'More dance floor than view?', 'Ten parties, from techno by a pool to a masked ball.', 'See the parties'],
+    id: 'roofs', label: 'Rooftops', caption: 'From the 5th floor to the 74th', tint: 'mist',
     h1: 'Ten rooftops, from the top down',
     title: "Bangkok rooftop bars on New Year’s Eve 2027: ten with places left",
     description: 'Ten rooftops and viewpoints with tickets left for 31 December 2026, from the 5th floor to the 74th, with prices, dress codes and entry ages.',
@@ -155,7 +148,7 @@ export const pages = [
       { id: 92, floor: '74', photo: 'mahanakhon', name: 'Mahanakhon', area: 'Indoor observation deck', time: '22:00–01:00', price: '฿2,500', status: 'Standing tickets available, tables sold out',
         text: 'Count down behind the glass on the 74th floor of King Power Mahanakhon, with a DJ. The ticket includes a soft drink and a glass of sparkling wine or a beer. Children aged 6–13 pay ฿1,500, and up to age 5 they get in free.',
         tip: 'The open-air rooftop isn’t included. Doors open at 21:30.', book: 'Details and booking' },
-      { id: 16, floor: '61', photo: 'akara', name: 'Akara Sky Hanuman', area: 'Observation deck', time: '11:00–02:00', price: '฿4,990', status: 'Sky Pass on sale for 31 December',
+      { id: 16, floor: '61', name: 'Akara Sky Hanuman', area: 'Observation deck', time: '11:00–02:00', price: '฿4,990', status: 'Sky Pass on sale for 31 December',
         text: 'A viewpoint at One City Centre with performances and a night market. The ticket includes a drink, and you can come and go all day.',
         tip: 'Last entry is at 01:00. Children can stay until midnight.', book: 'Tickets' },
       { id: 24, floor: '30–31', name: 'Spectrum', area: 'Midnight Glow party', time: 'From 21:00', price: '฿29,424 for two', status: 'High tables and a cabana left',
@@ -186,8 +179,7 @@ export const pages = [
     sold: ['Already full', '<b>Valia Bangkok</b> has sold every package, standing included, so all you can do is wait for cancellations. At <b>King Power Mahanakhon</b> all the tables have gone.'],
   },
   {
-    id: 'parties', label: 'Parties', caption: 'Clubs, pools and Fatboy Slim',
-    over: true, next: ['mistakes', 'Before you count on a taxi home', 'When the last trains leave, and seven other things worth knowing first.', 'Read the 8 mistakes'],
+    id: 'parties', label: 'Parties', caption: 'Clubs, pools and Fatboy Slim', tint: 'lotus',
     h1: 'Where to dance into 2027',
     title: "Bangkok New Year’s Eve parties 2027: clubs, pools and Fatboy Slim",
     description: 'Ten New Year’s Eve parties in Bangkok on 31 December 2026: Fatboy Slim, the White Party, techno by a pool and clubs open until 06:00. Prices and entry ages.',
@@ -226,8 +218,7 @@ export const pages = [
     ],
   },
   {
-    id: 'dinner', label: 'Dinner', caption: 'À la carte to a grand ball',
-    next: ['early', 'Something to do before dinner', 'Parades, masked dancers and a sunset sail, from 13:00.', 'See the daytime plans'],
+    id: 'dinner', label: 'Dinner', caption: 'À la carte to a grand ball', tint: 'marigold',
     h1: "A table for New Year’s Eve",
     title: "New Year’s Eve dinner in Bangkok 2027: five tables still open",
     description: 'Five places for dinner in Bangkok on 31 December 2026, from à la carte with no cover charge to a hotel grand ball. Prices, hours and how to book.',
@@ -252,8 +243,7 @@ export const pages = [
     sold: ['Already full', 'The restaurant ship <b>Sirimahannop</b>, and the poolside gala at <b>Shangri-La Bangkok</b>.'],
   },
   {
-    id: 'early', label: 'Before midnight', caption: 'Parades, khon and a sunset sail', bar: '#ffc340',
-    next: ['fireworks', 'Staying up after all?', 'Six free places to watch the fireworks, and when to be at each one.', 'Compare the free spots'],
+    id: 'early', label: 'Before midnight', caption: 'Parades, khon and a sunset sail', tint: 'marigold',
     h1: 'When you’d rather not wait for midnight',
     title: "New Year’s Eve in Bangkok with kids, or before midnight",
     description: 'A parade at 13:00, a masked khon show, a sunset cruise, Muay Thai and a children’s countdown at 20:00. Bangkok on 31 December 2026 without the late night.',
@@ -277,8 +267,7 @@ export const pages = [
     ],
   },
   {
-    id: 'mistakes', label: 'Mistakes', caption: '8 to avoid on the night', bar: '#c3dfd2',
-    next: ['fireworks', 'Now pick your spot', 'Six free places to watch the fireworks, side by side.', 'Compare the free spots'],
+    id: 'mistakes', label: 'Mistakes', caption: '8 to avoid on the night', tint: 'celadon',
     h1: "8 New Year’s Eve mistakes to avoid in Bangkok",
     title: "8 New Year’s Eve mistakes to avoid in Bangkok",
     description: 'What to do before you set out, what to check before you pay and how to get back to your hotel after midnight on New Year’s Eve in Bangkok.',
@@ -294,7 +283,7 @@ export const pages = [
       { id: 'view', short: 'Where to stand', photo: 'hidden', name: 'Assuming you can see the fireworks from anywhere',
         risk: 'You can miss the show even beside the river. On the southern footpath of Taksin Bridge, for example, the train line hides the ICONSIAM fireworks.',
         fix: 'Decide which show you want and exactly where you’ll watch it from. Save the map pin and get there early. For Taksin Bridge aim for 21:00, on the northern footpath only and only if it’s open. For One Bangkok aim for 20:00.',
-        note: 'If a place fills up, it may close its gates sooner. The arrival times are my own suggestion.',
+        note: 'Those are suggested arrival times. If a place fills up, it may close its gates sooner.',
         links: [['#fireworks', 'Viewpoints and map pins']] },
       { id: 'return', short: 'Taxis and trains', photo: 'train', name: 'Relying on Grab or a taxi',
         risk: 'Traffic and roadblocks can stop you before you even reach the event. On the way back, the queue to get out can cost you your connecting train.',
