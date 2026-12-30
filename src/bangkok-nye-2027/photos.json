@@ -153,10 +153,10 @@
  },
  "central": {
   "w": [
-   480,
-   960
+   627,
+   1254
   ],
-  "h": 960,
+  "h": 1254,
   "alt": "The centralwOrld sign and a lit Christmas tree at New Year",
   "by": "Poonpun2016",
   "license": "CC BY-SA 4.0",
@@ -213,10 +213,10 @@
  },
  "saket": {
   "w": [
-   480,
-   960
+   627,
+   1254
   ],
-  "h": 960,
+  "h": 1254,
   "alt": "The Golden Mount at Wat Saket lit up at night",
   "by": "ErwinMeier",
   "license": "CC BY-SA 4.0",
@@ -225,30 +225,22 @@
  },
  "fleet": {
   "w": [
-   836,
-   1672
+   724,
+   1448
   ],
-  "h": 941,
+  "h": 814,
   "alt": "Lit-up boats gathered under New Year fireworks on the Chao Phraya",
   "by": "PEAK99",
   "license": "CC BY 3.0",
   "url": "https://creativecommons.org/licenses/by/3.0",
   "src": "https://commons.wikimedia.org/wiki/File:Fireworks_in_Bangkok_Thailand_2019_06.jpg"
  },
- "deck": {
-  "w": [
-   480,
-   1086
-  ],
-  "h": 1448,
-  "alt": "Dinner on an open deck facing ICONSIAM at night"
- },
  "rooftop": {
   "w": [
-   480,
-   1080
+   470,
+   941
   ],
-  "h": 1350,
+  "h": 1672,
   "alt": "People dancing around a DJ on an open rooftop above the lights of Bangkok"
  },
  "mahanakhon": {
@@ -265,26 +257,26 @@
  },
  "party": {
   "w": [
-   480,
-   960
+   543,
+   1086
   ],
-  "h": 1280,
+  "h": 1448,
   "alt": "A huge crowd facing screens that read Happy New Year and 2026"
  },
  "party2": {
   "w": [
-   480,
-   960
+   543,
+   1086
   ],
-  "h": 1280,
+  "h": 1448,
   "alt": "Laser beams and foil confetti above the dance floor"
  },
  "disco": {
   "w": [
-   480,
-   960
+   543,
+   1086
   ],
-  "h": 1280,
+  "h": 1448,
   "alt": "A giant mirror ball and neon tubes above a New Year’s Eve crowd"
  },
  "table": {
@@ -294,18 +286,6 @@
   ],
   "h": 1412,
   "alt": "A long table set with flowers and candles, facing fireworks over the river"
- },
- "atrium": {
-  "w": [
-   640,
-   1280
-  ],
-  "h": 960,
-  "alt": "The curved white balconies inside Siam Paragon",
-  "by": "Tris T7",
-  "license": "CC BY-SA 4.0",
-  "url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "src": "https://commons.wikimedia.org/wiki/File:Paragon_Shopping_Mall_by_Trisorn_Triboon_02.jpg"
  },
  "khon": {
   "w": [
@@ -375,14 +355,6 @@
   "h": 1176,
   "alt": "A crowd in front of a stage and a lit pool at a riverside party"
  },
- "earlyboat": {
-  "w": [
-   480,
-   941
-  ],
-  "h": 1176,
-  "alt": "People eating on the deck of a dinner cruise in front of ICONSIAM"
- },
  "ferry": {
   "w": [
    480,
@@ -417,10 +389,10 @@
  },
  "changchui": {
   "w": [
-   400,
-   576
+   627,
+   1254
   ],
-  "h": 576,
+  "h": 1254,
   "alt": "The full-size aeroplane at ChangChui after dark",
   "by": "mlcastle",
   "license": "CC BY-SA 2.0",
@@ -475,18 +447,6 @@
   "url": "https://creativecommons.org/licenses/by/2.0",
   "src": "https://commons.wikimedia.org/wiki/File:001_Buddhaisawan_Temple_Facade_(34409149914).jpg"
  },
- "hualamphong": {
-  "w": [
-   640,
-   1280
-  ],
-  "h": 960,
-  "alt": "The arched main hall of Hua Lamphong station",
-  "by": "Christophe95",
-  "license": "CC BY-SA 4.0",
-  "url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "src": "https://commons.wikimedia.org/wiki/File:Hall_of_the_Hua_Lamphong_Railway_Station.jpg"
- },
  "beach": {
   "w": [
    560,
@@ -494,5 +454,75 @@
   ],
   "h": 1200,
   "alt": "Omri on a beach, lifting a pair of sunglasses"
+ },
+ "express": {
+  "w": [
+   720,
+   1440
+  ],
+  "h": 1080,
+  "alt": "The Hogwarts Express engine, an owl and a Christmas tree inside Hua Lamphong station",
+  "by": "Time Out Bangkok",
+  "src": "https://www.timeout.com/bangkok/news/harry-potter-bangkok-122826"
+ },
+ "parade": {
+  "w": [
+   783,
+   1567
+  ],
+  "h": 1045,
+  "alt": "A giant lantern fox from the Siam Paragon parade among the crowd",
+  "by": "Matichon",
+  "src": "https://www.matichon.co.th/lifestyle/news_6027243"
+ },
+ "kalayanamit": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 800,
+  "alt": "Diners on the open deck of a Smile Riverside boat opposite Wat Arun",
+  "by": "Headout",
+  "src": "https://cdn-imgix.headout.com/media/images/1ed982b0a3e9d1ad64f0ca86c68db9fd-28313-bangkok-smile-riverside-cruise-with-international-buffet-dinner---thai-dance-09.jpeg"
+ },
+ "yodpiman": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 800,
+  "alt": "The Bangkok Chaophraya Cruise boat lit up in front of ICONSIAM",
+  "by": "Headout",
+  "src": "https://cdn-imgix.headout.com/media/images/81ba1944-98bf-4a9f-8698-54e34946597e-1749559599977-283266.jpg"
+ },
+ "yodpiman-river": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 800,
+  "alt": "Outdoor tables at the bow of a Bangkok Chaophraya Cruise boat",
+  "by": "Headout",
+  "src": "https://cdn-imgix.headout.com/media/images/01fd842b-54e1-47db-b3c1-c4083c9b19bf-DSC_9957.jpg"
+ },
+ "rama3": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 800,
+  "alt": "The Viva Alangka cruise boat lit up at its pier",
+  "by": "Headout",
+  "src": "https://cdn-imgix.headout.com/media/images/e0ee5d0c5a7e5f259b299ed17f0e3860-23577-bangkok-viva-alangka-cruise-at-asiatique-pier-no1-05.jpg"
+ },
+ "boatnight": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 800,
+  "alt": "Dinner boats full of guests lit up on the Chao Phraya at night",
+  "by": "Headout",
+  "src": "https://cdn-imgix.headout.com/media/images/d3e93f4f98a8747f79100625e65ee13e-10466-Bangkok-ChaoPhrayaPrincessCruisewithLiveMusic-Dinner-11.jpg"
  }
 }

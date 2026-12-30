@@ -29,24 +29,24 @@ export const cards = (pages, ui, cls) => `<ul class="tiles ${cls}">${pages.map(p
 
 const arrive = { 2: 'By 20:00', 129: 'By 20:00', 3: 'From 17:00', 102: 'From 17:00', 128: 'By 21:00', 1: 'Before 10:00' }
 const quiet = [96, 138, 137, 139]
-const shapes = ['round', 'circle', 'arch', 'leaf']
+const shapes = ['round', 'circle']
 
 export const layouts = {
   // Night, big photos, and a board that says when to be where.
   fireworks: (g, ui, { guide, shared }) => `<div class="hero-photo">${ui.photo('bridgeview', '100vw', { first: true })}<div class="wrap"><h1>${g.h1}</h1></div></div>
     <div class="wrap intro"><p class="lead">${g.lead}</p>${author(guide, shared)}</div>
     <nav class="wrap board" aria-label="When to arrive"><h2>When to arrive</h2><ul>${g.items.map(e => `<li><a href="#e${e.id}"><b>${arrive[e.id]}</b><span>${e.name}</span></a></li>`).join('')}</ul></nav>
-    <div class="wrap places">${g.items.map((e, i) => `<article class="place" id="e${e.id}"><figure class="${['round', 'circle', 'arch'][i % 3]}">${ui.photo(e.photo, '(max-width:800px) 100vw, 760px')}</figure>
+    <div class="wrap places">${g.items.map((e, i) => `<article class="place" id="e${e.id}"><figure class="${shapes[i % 2]}">${ui.photo(e.photo, '(max-width:800px) 100vw, 760px')}</figure>
       <div class="sheet"><h2>${e.name}</h2>${ui.thai(e)}${facts(e, [['Where', e.area], ['When', e.time], ['Entry', e.status]])}<p>${e.text}</p>${tip(e)}${ui.actions(e)}</div></article>`).join('')}</div>
     <section class="across" id="e${g.aside.id}">${ui.photo(g.aside.photo, '100vw')}<div class="wrap"><div class="sheet"><h2>${g.aside.name}, ${g.aside.area}</h2>${ui.thai(g.aside)}<p>${g.aside.text}</p>${tip(g.aside)}${ui.actions(g.aside)}</div></div></section>
     <section class="wrap crossing">${stop('23:20')}<div><h2>${g.crossing[0]}</h2><p>${g.crossing[1]}</p><p>${ui.inside('mistakes', 'crossing', g.crossing[2], 'button')}</p></div></section>`,
 
   // Loud squares first, then the page turns quiet for the temples.
   city: (g, ui) => {
-    const card = (e, i, cls) => `<article id="e${e.id}" class="${cls}"><figure class="${shapes[i % 4]}">${ui.photo(e.photo, '(max-width:700px) 100vw, 560px', { first: i < 2 && !quiet.includes(e.id) })}</figure><div class="words"><h2>${e.name}</h2>${ui.thai(e)}<p class="where">${e.area}</p><p class="when"><b>${e.time}</b> ${e.status}</p><p>${e.text}</p>${tip(e)}${ui.actions(e)}</div></article>`
+    const card = (e, i, cls) => `<article id="e${e.id}" class="${cls}"><figure class="${shapes[i % 2]}">${ui.photo(e.photo, '(max-width:700px) 100vw, 560px', { first: i < 2 && !quiet.includes(e.id) })}</figure><div class="words"><h2>${e.name}</h2>${ui.thai(e)}<p class="where">${e.area}</p><p class="when"><b>${e.time}</b> ${e.status}</p><p>${e.text}</p>${tip(e)}${ui.actions(e)}</div></article>`
     return `<div class="wrap title">${spark('#fff')}<h1>${g.h1}</h1><p class="lead">${g.lead}</p></div>
     <div class="wrap plaza">${g.items.filter(e => !quiet.includes(e.id)).map((e, i) => card(e, i, 'loud')).join('')}</div>
-    <section class="calm"><div class="wrap"><h2 class="big">Prayers, a gong and a quieter midnight</h2><div class="temples">${g.items.filter(e => quiet.includes(e.id)).map((e, i) => card(e, 2, 'hush')).join('')}</div></div></section>`
+    <section class="calm"><div class="wrap"><h2 class="big">Prayers, a gong and a quieter midnight</h2><div class="temples">${g.items.filter(e => quiet.includes(e.id)).map((e, i) => card(e, 0, 'hush')).join('')}</div></div></section>`
   },
 
   // Each boat is drawn as a seating plan: what is lit was still open.
@@ -57,7 +57,7 @@ export const layouts = {
     ${g.items.map(e => `<article id="e${e.id}"><div class="ship">${boat(boats[e.id])}</div><div class="pass"><header><h2>${e.name}</h2><p class="where">${e.area}</p>${ui.thai(e)}</header>
       ${e.sails.map(([a, b, n]) => `<p class="legs"><span>Sails <b>${a}</b></span><span>Back <b>${b}</b></span>${n ? `<small>${n}</small>` : ''}</p>`).join('')}${e.checkin ? `<p class="checkin">Check-in <b>${e.checkin}</b></p>` : ''}
       ${status(e)}<p>${e.text}</p>${tip(e)}</div><div class="stub"><p class="price">${e.price}</p><p>per person</p>${ui.actions(e)}</div></article>`).join('')}</div>
-    <section class="moored">${wave}<div class="wrap duo"><figure class="circle">${ui.photo('deck', '(max-width:800px) 100vw, 460px')}</figure><div><h2>${g.where[0]}</h2><p>${g.where[1]}</p><h2>${g.sold[0]}</h2><p>${g.sold[1]}</p><p>${ui.out('boats', g.sold[2], 'link')}</p></div></div></section>
+    <section class="moored">${wave}<div class="wrap duo"><figure class="circle">${ui.photo('boatnight', '(max-width:800px) 100vw, 460px')}</figure><div><h2>${g.where[0]}</h2><p>${g.where[1]}</p><h2>${g.sold[0]}</h2><p>${g.sold[1]}</p><p>${ui.out('boats', g.sold[2], 'link')}</p></div></div></section>
     <section class="wrap sooner"><h2>${g.sooner[0]}</h2><p>${g.sooner[1]}</p><p>${ui.inside(...g.sooner.slice(2), 'button')}</p></section>`,
 
   // A building. Take the lift: the lights come on at the floor you are reading.
@@ -86,7 +86,7 @@ export const layouts = {
     return `<div class="sunrise"><div class="wrap"><h1>${g.h1}</h1><p class="lead">${g.lead}</p>
       <nav class="arc" aria-label="Choose a time"><svg viewBox="0 0 1000 280" aria-hidden="true"><path d="M${Array.from({ length: 37 }, (_, i) => spot(i / 4).map(v => v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
       <ol>${g.items.map((e, i) => { const [x, y] = spot(i); return `<li data-sky="${i}" style="left:${(x / 10).toFixed(1)}%;top:${(y / 2.8).toFixed(1)}%"><a href="#e${e.id}"><b>${e.start}</b><span>${e.name}</span></a></li>` }).join('')}</ol></nav></div></div>
-    ${g.items.map((e, i) => `<article class="sky" data-sky="${i}" id="e${e.id}"><div class="wrap">${boats[e.id] ? `<div class="ship">${boat(boats[e.id])}</div>` : e.id === 99 ? `<div class="ship">${boat({ open: ['d2mid', 'd2edge'], trim: '#ff8fb8' })}</div>` : `<figure class="${shapes[i % 4]}">${ui.photo(e.photo, '(max-width:800px) 100vw, 600px')}</figure>`}
+    ${g.items.map((e, i) => `<article class="sky" data-sky="${i}" id="e${e.id}"><div class="wrap"><figure class="${boats[e.id] || e.id === 99 ? 'round' : shapes[i % 2]}">${ui.photo(e.photo, '(max-width:800px) 100vw, 600px')}</figure>
       <div><p class="hour" aria-hidden="true">${e.start}</p><h2>${e.name}</h2>${ui.thai(e)}<p class="where">${e.area}</p>${facts(e, [['When', e.time], ['Price', e.price], ['Places', e.status]])}<p>${e.text}</p>${tip(e)}${ui.actions(e)}</div></div></article>`).join('')}`
   },
 
@@ -94,7 +94,7 @@ export const layouts = {
   mistakes: (g, ui) => `<div class="ahead"><div class="wrap split"><div><h1>${g.h1.replace('8 ', '8&nbsp;')}</h1><p class="lead">${g.lead}</p></div><figure class="leaf">${ui.photo('omri', '(max-width:800px) 100vw, 480px', { first: true })}</figure></div>
       <nav class="wrap signs" aria-label="On this page"><ol>${g.items.map(m => `<li><a href="#${m.id}">${sign(m.id)}<span>${m.short}</span></a></li>`).join('')}</ol></nav></div>
     <div class="wrap road"><div class="ride" aria-hidden="true">${bike}</div>${g.items.map((m, i) => `<section id="${m.id}"><div class="post">${sign(m.id)}</div><div class="lesson"><h2>${i + 1}. ${m.name}</h2>
-      <div class="risk"><p>${m.risk}</p><figure class="${shapes[(i + 1) % 4]}">${ui.photo(m.photo, '(max-width:800px) 60vw, 260px')}</figure></div>
+      <div class="risk"><p>${m.risk}</p><figure class="${shapes[(i + 1) % 2]}">${ui.photo(m.photo, '(max-width:800px) 60vw, 260px')}</figure></div>
       <div class="instead"><h3>What to do instead</h3><p>${m.fix}</p>${m.steps ? `<dl>${m.steps.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>` : ''}
       <p class="tip">${m.note}</p><p class="actions">${m.links.map(([k, label]) => k[0] === '#' ? ui.inside(k.slice(1), '', label) : ui.out(k, label, 'link')).join('')}</p></div></div></section>`).join('')}</div>`,
 }
@@ -105,7 +105,7 @@ export const home = (guide, pages, ui) => `<div class="opening">${ui.photo('hero
   <section class="evening"><div class="wrap"><h2 class="big">${guide.clockTitle}</h2><ol>${guide.clock.map(([t, text, id, hash, label]) => { const day = t < '09:00' ? '2027-01-01' : '2026-12-31'
     return id ? `<li data-at="${day}T${t}:00+07:00"><div class="mark">${stop(t)}</div><div class="slip"><time datetime="${day}T${t}+07:00">${t}</time><p>${text}</p>${ui.inside(id, hash, label)}</div></li>`
       : `<li class="peak" data-at="${day}T${t}:00+07:00"><div class="mark">${spark('#ffc44d', 24)}</div><video muted loop playsinline preload="none" width="720" height="1280" poster="img/burst-1080.webp" data-src="img/show.mp4" aria-label="Fireworks over the river in Bangkok on New Year’s Eve"></video><div class="slip"><time datetime="${day}T${t}+07:00">${t}</time><p>${text}</p></div></li>` }).join('')}</ol></div></section>
-  <section class="personal"><div class="wrap"><div class="pictures"><figure class="arch">${ui.photo('beach', '(max-width:800px) 90vw, 500px')}</figure><figure class="circle">${ui.photo('omri', '220px')}</figure></div><div><p class="hello">${guide.omri.hello}</p><h2 class="big">${guide.omri.title}</h2>${guide.omri.text.map(t => `<p>${t}</p>`).join('')}<p class="actions">${ui.inside('mistakes', '', guide.omri.link, 'button')}${instagram()}</p></div></div></section>
+  <section class="personal"><div class="wrap"><div class="pictures"><figure class="round">${ui.photo('beach', '(max-width:800px) 90vw, 500px')}</figure><figure class="circle">${ui.photo('omri', '220px')}</figure></div><div><p class="hello">${guide.omri.hello}</p><h2 class="big">${guide.omri.title}</h2>${guide.omri.text.map(t => `<p>${t}</p>`).join('')}<p class="actions">${ui.inside('mistakes', '', guide.omri.link, 'button')}${instagram()}</p></div></div></section>
   <section class="basics">${lights}<div class="wrap"><h2 class="big">${guide.basicsTitle}</h2><dl>${guide.basics.map(([t, d], i) => `<div>${objects[i]}<dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div><div class="rail">${train}</div></section>`
 
 export const onward = (page, pages, ui) => {

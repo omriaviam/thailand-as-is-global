@@ -151,7 +151,7 @@ main { overflow-x: clip }
 [data-tile=parties] { --c: #ffd62e } [data-tile=dinner] { --c: #fbf6ea } [data-tile=early] { --c: #ff9d6b } [data-tile=mistakes] { --c: #c9bdf5 }
 [data-tile=fireworks] img, [data-tile=roofs] .facade, [data-tile=parties] .vinyl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 [data-tile=fireworks] a::after, [data-tile=roofs] a::after { content: ''; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, #0c0a22 85%) }
-[data-tile=city] img { width: 88%; margin-inline: auto; border-radius: 50% } [data-tile=early] img { width: 82%; margin-inline: auto; border-radius: 999px 999px 20px 20px }
+[data-tile=city] img { width: 88%; margin-inline: auto; border-radius: 50% } [data-tile=early] img { width: 82%; margin-inline: auto; border-radius: 24px }
 [data-tile=dinner] .plate { width: 84%; margin-inline: auto; border-radius: 24px } [data-tile=mistakes] .sign { width: 66%; margin-inline: auto } [data-tile=cruises] .boat { margin-block: auto }
 .bento { grid-auto-rows: minmax(330px, auto) }
 .bento [data-tile=fireworks], .bento [data-tile=cruises], .bento [data-tile=mistakes] { grid-column: span 2 }
@@ -202,7 +202,7 @@ main { overflow-x: clip }
 .next .slip::before { content: 'Next up'; float: right; background: var(--pink); font-weight: 600; font-size: .875rem; padding: 4px 12px; border-radius: 14px }
 .evening .peak { padding-block: var(--s4); min-height: 560px }
 .peak .mark { width: 340px; justify-self: center }
-.peak video { grid-area: 1 / 1; width: min(100% - 40px, 320px); justify-self: end; border-radius: 160px; aspect-ratio: 9 / 16; object-fit: cover; margin-right: var(--s4) }
+.peak video { grid-area: 1 / 1; width: min(100% - 40px, 320px); justify-self: end; border-radius: 32px; aspect-ratio: 9 / 16; object-fit: cover; margin-right: var(--s4) }
 .evening .peak .slip { grid-column: 3; background: none; color: var(--gold); padding: 0 0 0 110px }
 .peak time { font-size: clamp(4rem, 2rem + 6vw, 7rem) }
 .peak p { font: 600 var(--h2)/1.15 var(--display); color: var(--white) }
@@ -210,7 +210,7 @@ main { overflow-x: clip }
 .personal { background: var(--coral); color: var(--plum); --accent: var(--plum); --on-accent: #fff; padding-block: var(--s6) }
 .personal .wrap { display: grid; grid-template-columns: minmax(0, 480px) 1fr; gap: clamp(40px, 7vw, 104px); align-items: center }
 .pictures { position: relative; padding-bottom: var(--s4) }
-.pictures .arch img { object-position: 50% 40% }
+.pictures .round img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40% }
 .pictures .circle { position: absolute; width: 42%; right: -24px; bottom: 0 }
 .pictures .circle img { border: 8px solid var(--coral); object-position: 50% 25% }
 .personal h2 { margin-block: var(--s1) var(--s3) }
@@ -263,7 +263,7 @@ main { overflow-x: clip }
 .loud:nth-child(6) { background: #ffd62e } .loud:nth-child(6) figure { order: 2 }
 .loud:nth-child(7) { background: var(--plum); color: #fff; --accent: #ff8fb8; --on-accent: var(--night) }
 .loud figure { margin-bottom: var(--s3) } .loud:nth-child(1) figure, .loud:nth-child(n+6) figure { margin: 0 }
-.loud .arch img { aspect-ratio: 1 } .loud .circle img { width: 92% }
+.loud .circle img { width: 92% }
 .when { margin-block: var(--s2) var(--s1); font-weight: 600 }
 .when b { display: block; font: 600 1.75rem/1.15 var(--display) }
 .calm { background: #123b36; color: #fff6e2; --accent: var(--gold); --on-accent: var(--night); padding-block: var(--s6); margin-top: var(--s6); border-radius: 50% 50% 0 0 / clamp(48px, 9vw, 140px) clamp(48px, 9vw, 140px) 0 0 }
@@ -342,7 +342,7 @@ main { overflow-x: clip }
 .wall h2 { font-size: 1.625rem }
 .crowd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: var(--s6) }
 .crowd img { height: min(60vw, 560px); object-fit: cover }
-.crowd figure:first-child img { border-radius: 0 200px 200px 0 } .crowd figure:nth-child(2) img { border-radius: 200px } .crowd figure:last-child img { border-radius: 200px 0 0 200px }
+.crowd figure img { border-radius: clamp(16px, 4vw, 32px) }
 
 /* ---------- dinner ---------- */
 [data-page=dinner] { background: repeating-linear-gradient(90deg, #ffffff0a 0 40px, transparent 40px 80px), repeating-linear-gradient(#ffffff0a 0 40px, transparent 40px 80px), var(--wine) }
@@ -378,8 +378,7 @@ main { overflow-x: clip }
 .sky[data-sky='7'], .sky[data-sky='8'], .sky[data-sky='9'] { --accent: var(--gold); --on-accent: var(--night) }
 .sky .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center }
 .sky:nth-of-type(even) .wrap > :first-child { order: 2 }
-.sky .circle, .sky .arch { max-width: 500px; width: 100%; justify-self: center }
-.sky .ship { background: var(--river); border-radius: 32px; padding: 40px 28px 28px }
+.sky .circle, .sky .round { max-width: 500px; width: 100%; justify-self: center }
 .hour { font: 600 clamp(4.5rem, 3rem + 5vw, 8rem)/.9 var(--display); letter-spacing: -.06em; font-variant-numeric: tabular-nums; margin-bottom: var(--s2) }
 [data-page=early] .fine, [data-page=early] .onward { width: 100%; background: #1a1a4b; color: #fff; opacity: 1; margin: 0 }
 [data-page=early] .fine { padding-inline: max(var(--gutter), calc((100% - var(--page)) / 2)) }
@@ -400,7 +399,7 @@ main { overflow-x: clip }
 .lesson > h2 { font-size: var(--big); max-width: 22ch; line-height: 1.08 }
 .risk { display: grid; grid-template-columns: 1fr 260px; gap: var(--s4); align-items: center; margin-top: var(--s3) }
 .risk p { font-size: 1.1875rem }
-.risk .arch img, .risk .round img, .risk .leaf img { aspect-ratio: 1; object-fit: cover } .risk .leaf img { border-radius: 90px 20px }
+.risk .round img { aspect-ratio: 1; object-fit: cover }
 .instead { background: #14703f; color: #fff; border-radius: 24px; padding: clamp(24px, 3vw, 40px); margin-top: var(--s3); outline: 3px solid #fff; outline-offset: -12px }
 .instead h3 { font-size: 1.5rem; margin-bottom: var(--s1) }
 .instead dl { display: grid; gap: var(--s2); margin-top: var(--s2) }
@@ -452,7 +451,7 @@ main { overflow-x: clip }
   .board ul { display: grid; grid-template-columns: 1fr 1fr } .board a { min-height: 112px }
   .hero-photo > img { height: 62vh } .low > img { height: 44vh }
   .place { display: block; padding-block: var(--s4) } .place .sheet, .place:nth-child(3n) .sheet { margin: -48px 0 0; position: relative }
-  .place .circle { width: 86%; margin-inline: auto } .place:nth-child(3n) .arch { width: 90%; margin-inline: auto }
+  .place .circle { width: 86%; margin-inline: auto }
   .across > img { height: 380px; min-height: 0 } .across .wrap { grid-area: 2 / 1; padding: 0; margin-top: -60px } .across .sheet { max-width: none }
   .crossing { gap: var(--s3) } .crossing .stop { width: 112px }
   .plaza { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5) } .loud, .loud:nth-child(1), .loud:nth-child(n+6) { grid-column: 1; gap: var(--s3) }
@@ -469,7 +468,6 @@ main { overflow-x: clip }
   .courses article, .sky .wrap { gap: var(--s4) } .courses article { display: block } .dish { width: 78%; margin: 0 auto -48px } .menu-card { position: relative; padding: 36px 26px }
   .arc { padding: 0; margin-top: var(--s3) } .arc svg { display: none }
   .arc ol { position: static; display: flex; gap: 6px; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none } .arc li { position: static; transform: none; flex: none; width: 92px }
-  .sky .ship { padding: 24px 16px 16px }
   .road { padding: var(--s3) 0 0 14px } .road::before { width: 16px; left: -20px; background-size: 3px 100%, auto }
   .road section { display: block; padding-block: var(--s4) var(--s3) } .post { position: static; width: 104px } .post .sign { width: 104px }
   .risk { grid-template-columns: 1fr } .risk figure { width: 62% }

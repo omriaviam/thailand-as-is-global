@@ -44,9 +44,9 @@ export const credits = ctx => {
   const seen = new Set()
   const rows = list.filter(k => !seen.has(ctx.photos[k].src) && seen.add(ctx.photos[k].src)).map(k => {
     const p = ctx.photos[k]
-    return `<li><a href="${esc(p.src)}" target="_blank" rel="noopener noreferrer">${esc(p.alt)}</a>, ${esc(p.by)}, <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${p.license}</a></li>`
+    return `<li><a href="${esc(p.src)}" target="_blank" rel="noopener noreferrer">${esc(p.alt)}</a>, ${esc(p.by)}${p.license ? `, <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${p.license}</a>` : ''}</li>`
   }).join('')
-  return rows && `<details class="credits"><summary>Photo credits</summary><p>Photos not listed here are Thailand As Is footage. The others have been cropped and compressed, and the ShareAlike ones are shared under the same licence.</p><ul>${rows}</ul></details>`
+  return rows && `<details class="credits"><summary>Photo credits</summary><p>Photos not listed here are Thailand As Is footage. The others have been cropped, edited and compressed, and the ShareAlike ones are shared under the same licence.</p><ul>${rows}</ul></details>`
 }
 
 /** One full HTML document. nav: [{id,label}], page.id is '' on the guide home. */
