@@ -24,7 +24,7 @@ export const layouts = {
   </article>
   <div class="side">${author(guide, shared)}<nav class="contents" aria-label="On this page"><h2>On this page</h2><ol>${g.items.map(e => `<li><a href="#e${e.id}">${e.name}</a></li>`).join('')}</ol></nav></div></div>`,
 
-  // Six squares, so six square photos.
+  // Squares, so square photos.
   city: (g, ui) => `<div class="band"><div class="wrap"><h1>${g.h1}</h1><p class="lead">${g.lead}</p></div></div>
     <div class="wrap squares">${g.items.map((e, i) => `<article id="e${e.id}">${ui.photo(e.photo, '(max-width:640px) 100vw, (max-width:1000px) 50vw, 370px', { first: i < 3 })}
       <header><h2>${e.name}</h2>${ui.thai(e)}<p class="where">${e.area}</p></header>
@@ -38,7 +38,7 @@ export const layouts = {
       <header><h2>${e.name}</h2><p>${e.area}</p>${ui.thai(e)}<p class="checkin"><b>Check-in</b> ${e.checkin}</p></header>
       <div class="about">${status(e)}<p>${e.text}</p>${tip(e)}</div>
       <div class="buy"><p class="price">${e.price}</p>${ui.actions(e)}</div></article>`).join('')}</div></div>
-    <div class="wrap duo"><figure>${ui.photo('deck', '(max-width:800px) 100vw, 460px')}</figure><div><h2>${g.where[0]}</h2><p>${g.where[1]}</p>${sold(g.sold, `<p>${ui.out('boats', g.sold[2], 'link')}</p>`)}</div></div>`,
+    <div class="wrap duo"><figure>${ui.photo('deck', '(max-width:800px) 100vw, 460px')}</figure><div><h2>${g.where[0]}</h2><p>${g.where[1]}</p>${sold(g.sold, `<p>${ui.out('boats', g.sold[2], 'link')}</p>`)}<h2>${g.sooner[0]}</h2><p>${g.sooner[1]}</p><p>${ui.inside(...g.sooner.slice(2))}</p></div></div>`,
 
   // From the top floor down, with the building's lift panel as the page's own menu.
   roofs: (g, ui) => `<div class="wrap split"><div><h1>${g.h1}</h1><p class="lead">${g.lead}${help(g, ui)}</p></div><figure>${ui.photo('rooftop', '(max-width:800px) 100vw, 520px', { first: true })}</figure></div>
@@ -49,7 +49,7 @@ export const layouts = {
       <section class="panel">${sold(g.sold)}</section></div></div>`,
 
   // A festival poster, then the line-up in order of doors.
-  parties: (g, ui) => `<div class="poster"><div class="wrap"><h1>${g.h1}</h1><ul>${[46, 101, 59, 66, 52, 53, 60, 51, 64, 94].map(id => g.items.find(e => e.id === id)).map(e => `<li><a href="#e${e.id}">${e.name}</a></li>`).join('')}</ul></div></div>
+  parties: (g, ui) => `<div class="poster"><div class="wrap"><h1>${g.h1}</h1><ul>${[46, 101, 59, 66, 52, 142, 53, 60, 51, 144, 64, 143, 94, 141, 140].map(id => g.items.find(e => e.id === id)).map(e => `<li><a href="#e${e.id}">${e.name}</a></li>`).join('')}</ul></div></div>
     <div class="wrap triptych">${['party', 'disco', 'party2'].map(k => `<figure>${ui.photo(k, '(max-width:800px) 60vw, 380px', { first: true })}</figure>`).join('')}</div>
     <div class="wrap centred"><p class="lead">${g.lead}</p></div>
     <div class="wrap lineup">${g.items.map(e => `<article id="e${e.id}"><p class="doors"><span class="sr">Doors </span>${e.time.replace('From ', '').split('–').map((t, i) => i ? `<small>until ${t}</small>` : t).join('')}</p>

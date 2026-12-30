@@ -502,5 +502,125 @@
   "license": "CC BY 2.0",
   "url": "https://creativecommons.org/licenses/by/2.0/",
   "src": "https://www.flickr.com/photos/9186550@N08/3138459920"
+ },
+ "seacon": {
+  "w": [
+   480,
+   960
+  ],
+  "h": 960,
+  "alt": "Seacon Square lit up at night above Srinakarin Road",
+  "by": "Peargunn",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Seacon_Square,_BKK.jpg"
+ },
+ "changchui": {
+  "w": [
+   400,
+   576
+  ],
+  "h": 576,
+  "alt": "The full-size aeroplane at ChangChui after dark",
+  "by": "mlcastle",
+  "license": "CC BY-SA 2.0",
+  "url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "src": "https://www.flickr.com/photos/66458073@N00/48958348377"
+ },
+ "prayoon": {
+  "w": [
+   480,
+   960
+  ],
+  "h": 960,
+  "alt": "The white chedi of Wat Prayurawongsawat at dusk",
+  "by": "Nawit science",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:022-Wat_Prayurawongsawas.jpg"
+ },
+ "watpho": {
+  "w": [
+   480,
+   960
+  ],
+  "h": 960,
+  "alt": "Tall chedis at Wat Pho lit in gold at night",
+  "by": "Photo Dharma",
+  "license": "CC BY 2.0",
+  "url": "https://creativecommons.org/licenses/by/2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:016_Chedis_at_Night_(9158288816).jpg"
+ },
+ "suanmokkh": {
+  "w": [
+   480,
+   960
+  ],
+  "h": 960,
+  "alt": "The Buddhadasa archives by the lake, seen from under a tree on the lawn",
+  "by": "sitsadako",
+  "license": "CC BY 3.0",
+  "url": "https://creativecommons.org/licenses/by/3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B8%AD%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%AB%E0%B8%95%E0%B8%B8_%E0%B8%9E%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B8%97%E0%B8%B2%E0%B8%AA%E0%B8%A0%E0%B8%B4%E0%B8%81%E0%B8%82%E0%B8%B8_%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%9B%E0%B8%B1%E0%B8%8D%E0%B9%82%E0%B8%8D_-_panoramio.jpg"
+ },
+ "buddhaisawan": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 960,
+  "alt": "Buddhaisawan Hall at the National Museum in Bangkok",
+  "by": "Photo Dharma",
+  "license": "CC BY 2.0",
+  "url": "https://creativecommons.org/licenses/by/2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:001_Buddhaisawan_Temple_Facade_(34409149914).jpg"
+ },
+ "hualamphong": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 960,
+  "alt": "The arched main hall of Hua Lamphong station",
+  "by": "Christophe95",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Hall_of_the_Hua_Lamphong_Railway_Station.jpg"
+ },
+ "yodpiman": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 960,
+  "alt": "Yodpiman River Walk from the river at sunset",
+  "by": "Tris T7",
+  "license": "CC BY 3.0",
+  "url": "https://creativecommons.org/licenses/by/3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%B2_Choapraya_River_of_Thailand_Photographed_by_Trisorn_Triboon-52.jpg"
+ },
+ "yodpiman-river": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 960,
+  "alt": "Yodpiman River Walk seen across the Chao Phraya",
+  "by": "Chainwit.",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:2022_January_-_Yodpiman_Riverwalk.jpg"
+ },
+ "rama3": {
+  "w": [
+   640,
+   1280
+  ],
+  "h": 960,
+  "alt": "Terminal 21 Rama 3 beside the main road",
+  "by": "Reversemos.sapanaht",
+  "license": "CC BY-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Rama_III_Road_and_Terminal_21_Rama_III.jpg"
  }
 }

@@ -25,7 +25,7 @@ for (const g of he.nye) {
   const en = pages.find(p => p.id === g.id)
   if (en.items.length !== g.items.length) fail(g.id, 'item count')
   for (const e of g.items) compare(`${g.id} ${e.id}`, e, en.items.find(x => x.id === e.id) || {})
-  compare(g.id + ' intro and sold', { a: g.intro, b: g.sold || '' }, { a: en.lead, b: en.sold || '', c: en.where || '' })
+  compare(g.id + ' intro and sold', { a: g.intro, b: g.sold || '' }, { a: en.lead, b: en.sold || '', c: en.where || '', d: (en.sooner || []).slice(0, 2) })
 }
 he.nyeClock.forEach((c, i) => compare('clock ' + c[0], { a: c[0] + ' ' + c[1] }, { a: guide.clock[i][0] + ' ' + guide.clock[i][1] }))
 for (const m of he.nyeMistakes) compare('mistakes ' + m.id, m, pages.at(-1).items.find(x => x.id === m.id) || {})

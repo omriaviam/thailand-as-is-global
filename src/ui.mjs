@@ -28,7 +28,7 @@ export function helpers(ctx) {
   const inside = (id, hash, label, cls = 'link') => `<a class="${cls}" href="${href(id, hash)}">${label}</a>`
   const actions = e => {
     const k = e.link || e.id
-    return `<p class="actions">${e.book ? out('b' + k, e.book, 'button', e.name) : ''}${e.more ? out(e.more[0], e.more[1], 'link', e.name) : ''}${out('m' + k, icon('map') + (e.map || 'Map'), 'link pin').replace('<a ', `<a aria-label="${esc(e.name)} on Google Maps" `)}${e.related ? inside(...e.related) : ''}${e.help ? inside('mistakes', ...e.help) : ''}</p>`
+    return `<p class="actions">${e.book ? out('b' + k, e.book, 'button', e.name) : ''}${(e.more || []).map((m, i, all) => i % 2 ? '' : out(m, all[i + 1], 'link', e.name)).join('')}${out('m' + k, icon('map') + (e.map || 'Map'), 'link pin').replace('<a ', `<a aria-label="${esc(e.name)} on Google Maps" `)}${e.related ? inside(...e.related) : ''}${e.help ? inside('mistakes', ...e.help) : ''}</p>`
   }
   const thai = e => e.th ? `<p class="thai"><span class="sr">In Thai: </span><span lang="th">${e.th}</span></p>` : ''
   return { href, photo, out, inside, actions, thai }
