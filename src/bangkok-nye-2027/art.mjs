@@ -37,7 +37,7 @@ export const boat = ({ open = [], ask = [], trim = N.aqua }) => {
     ${line('M96 131H552M112 78H470', trim, 3)}${path('M40 186H604q-14 40-52 46H96q-40-6-56-46z', trim)}${line('M66 200H586', N.white, 3)}${wave(240, 640, '#8fd9d6', 3)}${wave(252, 640, '#4d97a0', 3)}`, 'boat')
 }
 export const boats = {
-  145: { open: ['d1mid', 'd1edge', 'd2mid'], trim: '#ff9d6b' }, 30: { open: ['d1mid'], trim: '#7fe0d0' }, 114: { ask: ['d1mid'], trim: '#e9e4ff' },
+  145: { open: ['d1mid', 'd2mid'], trim: '#ff9d6b' }, 30: { open: ['d1mid'], trim: '#7fe0d0' },
   148: { open: ['d2mid', 'd2edge'], trim: '#c9bdf5' }, 149: { ask: ['roof', 'd2edge', 'd1edge'], trim: '#ff8fb8' },
   99: { open: ['d2mid', 'd2edge'], trim: '#ff8fb8' }, 133: { open: ['d1mid', 'd1edge', 'd2mid', 'd2edge'], trim: '#7fe0d0' }, 134: { open: ['roof', 'bow'], trim: '#ff9d6b' }, 132: { open: ['d1mid', 'd1edge', 'd2mid', 'd2edge'], trim: '#c9bdf5' },
 }
@@ -77,6 +77,7 @@ export const table = id => svg(400, 400, plates[id][0] + (plates[id][1] ? fork(p
 const words = (rows, x, y, size, fill, anchor = 'start', lead = 1) => rows.map((t, i) => `<text x="${x}" y="${y + i * size * lead}" font-size="${size}" fill="${fill}" text-anchor="${anchor}">${t}</text>`).join('')
 const posters = {
   46: ['#ffd62e', `${[190, 158, 126, 94, 62].map((r, i) => circle(200, 236, r, i % 2 ? '#ffd62e' : N.pink)).join('')}${circle(200, 236, 30, N.plum)}`, ['Fatboy', 'Slim'], N.plum, 74],
+  150: ['#0b6f86', `${path('M40 92H252q22 0 22 22v92q0 22-22 22H122l-46 44v-44H40q-22 0-22-22v-92q0-22 22-22z', N.gold)}${path('M168 196H352q22 0 22 22v92q0 22-22 22h-20v44l-46-44H168q-22 0-22-22v-92q0-22 22-22z', N.pink)}${line('M58 134H232M58 170H140', '#0b6f86', 12)}${path('M222 222H302L262 268z', N.cream)}${line('M262 264V306M238 306H286', N.cream, 8)}`, ['Alcohol &amp;', 'Conversation'], N.cream, 50],
   101: ['#0f4a3a', `${turn(9, (a, i) => { const [x, y] = at(200, 256, 104, a); return `<path d="M0 0C46-46 128-42 168 0C128 42 46 46 0 0z" transform="translate(200 256) rotate(${n(a * 180 / Math.PI)})" fill="${['#1f8a5f', '#57c17a', '#ff5fa2'][i % 3]}"/>` + line(`M200 256L${x} ${y}`, '#0f4a3a', 4) }, -.3)}${circle(200, 256, 40, N.gold)}`, ['AMAXON'], N.cream, 70],
   59: ['#ff5a36', `${Array.from({ length: 9 }, (_, i) => line(`M200 210L${-200 + i * 100} 470`, N.plum, 4)).join('')}${[232, 256, 292, 344, 416].map(y => line(`M0 ${y}H400`, N.plum, 4)).join('')}${path('M88 210a112 112 0 0 1 224 0z', N.gold)}`, ['FVTURE'], N.plum, 72],
   66: ['#19b5c9', `${[0, 1, 2, 3, 4].map(i => `<ellipse cx="236" cy="262" rx="${46 + i * 48}" ry="${24 + i * 28}" fill="none" stroke="${i % 2 ? N.white : '#0b6f86'}" stroke-width="13"/>`).join('')}${circle(236, 252, 34, N.coral)}${circle(236, 252, 14, '#19b5c9')}`, ['Rave', 'Times'], '#062f3d', 80],
