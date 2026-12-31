@@ -8,23 +8,15 @@ const wake=`<g stroke="currentColor" stroke-width="3" stroke-linecap="round"><pa
 const hull=`<path d="M42 205h554l-32 38H85Z" fill="currentColor"/><path d="M66 219h509" stroke="#10223b" stroke-width="4"/>${wake}`
 const gold='#ffca71',ink='#132839'
 export const boats={
-  145:['Both halls · side view','Gold marks the middle of each hall. Windows, roof and bow were full.'],
   30:['Deck 1 · overhead view',''],
-  148:['Covered upper deck','Gold marks the open-air area under the roof. The air-conditioned room was full.'],
   149:['Ratchawong Pier','']
 }
 export function boat(id){
  const drawings={
-  145:`<path d="M152 77V46h278v31m-310 5h354l31 57h44v62H88v-62h32Z" stroke="currentColor" stroke-width="3"/>${lights(175,57,12)}
-  <path d="M108 141h397" stroke="currentColor" stroke-width="3"/>
-  ${[1,2].map(i=>`<g transform="translate(0 ${i===1?152:92})"><rect x="186" width="248" height="39" rx="6" fill="${gold}"/>${label(310,28,'DECK '+i+'   /   CENTRE',ink)}</g>`).join('')}${hull}`,
   30:`<g stroke="currentColor" stroke-width="3"><path d="M40 66Q40 55 68 55H418Q516 55 602 142Q516 229 418 229H68Q40 229 40 218Z"/><path d="M94 55v174m362-166v157M60 108h15m-15 36h15m-15 36h15"/></g>
   ${lights(122,78,16)}${lights(122,206,16)}
   <rect x="114" y="102" width="323" height="80" rx="12" fill="${gold}"/>${label(275,151,'DECK 1   /   CENTRE',ink,28)}${label(509,149,'BOW','#dce7ed',24)}
   <path d="M25 30h300m30 0h58M49 253h141m24 0h174" stroke="currentColor" stroke-width="2"/>`,
-  148:`<path d="M90 64L148 40H441L507 64Z" fill="currentColor"/><path d="M117 68v69h357V68m-334 62V68m309 62V68M94 201v-55h423l31 55" stroke="currentColor" stroke-width="4"/>
-  <rect x="151" y="77" width="289" height="48" rx="6" fill="${gold}"/>${label(295,109,'OPEN AIR',ink,27)}${label(315,183,'INDOORS   /   FULL','#bfced9')}
-  ${hull}`,
   149:`${burst(493,67,62,gold)}${burst(149,96,47,'#fa90ae',15)}
   <path d="M173 198l90-132-48 131m255 0L350 65l66 134" fill="#d28cfc" opacity=".25"/>
   <path d="M93 202v-48h454v48M160 153v-46q148 62 316 0v46" stroke="currentColor" stroke-width="3"/>${lights(111,177,7)}${lights(413,177,7)}

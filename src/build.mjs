@@ -35,7 +35,7 @@ export async function build(slug) {
     mkdirSync(repo + dir, { recursive: true })
     writeFileSync(repo + dir + 'index.html', shell({ guide, page, nav: pages, body, ctx, css, js, site }).replace(/\n\s+/g, '\n'))
   }
-  const share = { fireworks: 'bridgeview-1520.webp', city: 'paragon-960.webp', cruises: 'fleet-1448.webp', roofs: 'mahanakhon-1152.webp', parties: 'disco-1086.webp', dinner: 'table-941.webp', early: 'buddhaisawan-1280.webp', mistakes: 'gate-941.webp' }
+  const share = { fireworks: 'bridgeview-1520.webp', city: 'paragon-960.webp', cruises: 'fleet-1448.webp', roofs: 'mahanakhon-1152.webp', parties: 'disco-1086.webp', dinner: 'table-941.webp', early: 'khon-1180.webp', mistakes: 'gate-941.webp' }
   render({ id: '', title: guide.title, description: guide.description, h1: guide.h1, share: 'hero-1500.webp' })
   pages.forEach(p => render({ ...p, share: share[p.id] }))
   return pages.length + 1

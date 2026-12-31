@@ -17,7 +17,7 @@ const note = `<p class="fine">${fine}</p>`
 const text = (e,ui) => `<p>${e.text}</p><p class="tip">${e.tip}</p>${ui.actions(e)}`
 const deal = e => `<p class="deal"><b>${e.price}</b><span>${e.time}</span></p><p class="status">${e.status}</p>`
 const sold = (g,ui) => `<aside class="sold"><h2>${g.sold[0]}</h2><p>${g.sold[1]}</p>${g.sold[2]?ui.out('boats',g.sold[2],'link'):''}</aside>`
-const arrive = {2:'By 20:00',129:'By 20:00',3:'From 17:00',102:'From 17:00',128:'By 21:00',1:'Before 10:00'}
+const arrive = {2:'By 20:00',129:'By 20:00',3:'From 17:00',102:'From 17:00',128:'By 21:00',1:'From 15:30'}
 const captions = {
   khon:'Khon at Sanam Luang, from the archive. The MBK performance is a separate event.',
   onebangkok:'The towers seen from Benjakitti Forest Park, across from the venue.',
@@ -25,7 +25,7 @@ const captions = {
   emdistrict:'Looking down on the EM District on a previous New Year’s Eve.',
   taksin:'Taksin Bridge from the river.', iconsiam:'The riverside plaza on a regular evening.',
   central:'The centralwOrld frontage, archive photograph.',siamsquare:'Siam Square by day.',
-  paragon:'Outside Siam Paragon.',buddhaisawan:'Buddhaisawan Hall, National Museum Bangkok.',
+  paragon:'Outside Siam Paragon.',
   muaythai:'Rajadamnern Stadium, 2007. Archive photograph.',
   emquartier:'The gardens at EmQuartier.',gate:'Near ICONSIAM on a previous New Year’s Eve.',
   rooftop:'A Bangkok rooftop on a previous night. The view varies by venue.'
@@ -93,7 +93,7 @@ export const layouts = {
   },
 
   cruises: (g,ui)=>`${start(g,ui,'fleet','The Chao Phraya on a previous New Year’s Eve.',`<p>${ui.inside('early','e99','Back before midnight? See dinner cruises')}</p>`)}
-    ${chart(g)}${compare(g.items)}<div class="wrap boats">${g.items.map(e=>`${e.id===148?figure(ui,'earlyboat','From the dinner table, the lights of ICONSIAM across the water.','(max-width:760px) 100vw, 520px'):''}<article id="e${e.id}">
+    ${chart(g)}${compare(g.items)}<div class="wrap boats">${g.items.map(e=>`${e.id===149?figure(ui,'earlyboat','From the dinner table, the lights of ICONSIAM across the water.','(max-width:760px) 100vw, 520px'):''}<article id="e${e.id}">
     <div><h2>${e.name}</h2><p class="where">${e.area}</p>${ui.thai(e)}
     <figure class="plan"><span class="deck-label">${boats[e.id][0]}</span>${boat(e.id)}
     <figcaption><b>${e.status}</b><br>${boats[e.id][1]} Illustration, not to scale.</figcaption></figure></div>
@@ -116,11 +116,11 @@ export const layouts = {
     <div><h2>${e.name}</h2><p class="where">${e.area}</p></div><div>${deal(e)}
     <p class="restriction">${e.tip}</p>
     <details><summary>Event details<span class="sr"> for ${e.name}</span></summary><p>${e.text}</p></details>${ui.actions(e)}</div></article>`).join('')}
-    <a class="link" href="#hours">Back to opening hours</a></div>`,
+    ${sold(g,ui)}<a class="link" href="#hours">Back to opening hours</a></div>`,
 
-  dinner:(g,ui)=>`${start(g,ui,'table','A riverside dinner on New Year’s Eve, from the archive.', '<a class="link" href="#menus">Compare seven tables</a>',true)}
+  dinner:(g,ui)=>`${start(g,ui,'table','A riverside dinner on New Year’s Eve, from the archive.', '<a class="link" href="#menus">Compare times and prices</a>',true)}
     <div class="wrap dining" id="menus">
-    <nav class="menu-list" aria-label="Dinner times and prices"><h2>Seven tables</h2>
+    <nav class="menu-list" aria-label="Dinner times and prices"><h2>Times and prices</h2>
       ${g.items.map(e=>`<a href="#e${e.id}"><b>${e.name}</b><span>${e.time}</span><strong>${e.price}</strong></a>`).join('')}
     </nav>${note}
     ${g.items.map(e=>`<article id="e${e.id}"><div><h2>${e.name}</h2><p class="where">${e.area}</p><p class="deal"><b>${e.price}</b><span>${e.time}</span></p></div>
@@ -128,8 +128,8 @@ export const layouts = {
 
   early: (g,ui)=>`<header class="wrap day"><div class="dusk"><div><p class="date">31 December 2026</p><h1>${title(g)}</h1><p class="lead">${g.lead}</p>
     </div>${figure(ui,'taksin','Taksin Bridge at dusk.','(max-width:760px) 100vw, 610px',true)}</div>
-    <nav aria-label="Choose a time">${[['Morning',0,2],['Afternoon',2,7],['Evening',7,10]].map(([label,a,b])=>`<div><h2>${label}</h2>${g.items.slice(a,b).map(e=>`<a href="#e${e.id}"><b>${e.start}</b>${e.name}</a>`).join('')}</div>`).join('')}</nav>${note}</header>
-    ${g.items.map((e,i)=>`<article class="sky ${i>=7?'night':i>=2?'warm':''}" id="e${e.id}"><div class="wrap">
+    <nav aria-label="Choose a time">${[['All day',0,1],['Late afternoon',1,5],['Evening',5,10]].map(([label,a,b])=>`<div><h2>${label}</h2>${g.items.slice(a,b).map(e=>`<a href="#e${e.id}"><b>${e.start}</b>${e.name}</a>`).join('')}</div>`).join('')}</nav>${note}</header>
+    ${g.items.map((e,i)=>`<article class="sky ${i>=5?'night':i>=1?'warm':''}" id="e${e.id}"><div class="wrap">
     <div class="hour">${e.start}</div>
     <div><h2>${e.name}</h2>${ui.thai(e)}<p class="where">${e.area}</p>${facts([['When',e.time],['Price',e.price],['Places',e.status]])}${text(e,ui)}</div>
     ${captions[e.photo]?figure(ui,e.photo,captions[e.photo]):''}</div></article>`).join('')}`,
