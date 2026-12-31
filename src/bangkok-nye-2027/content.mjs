@@ -238,7 +238,7 @@ export const pages = [
     id: 'dinner', label: 'Dinner', caption: 'À la carte to a grand ball',
     h1: "A table for New Year’s Eve",
     title: "New Year’s Eve dinner in Bangkok 2027: buffets, live music and a ball",
-    description: 'Dinner in Bangkok on 31 December 2026, from à la carte with no cover charge to a riverside buffet and a hotel ball. Prices, hours and how to book.',
+    description: 'Dinner in Bangkok on 31 December 2026, from à la carte with no cover charge to a gala buffet and a hotel ball. Prices, hours and how to book.',
     lead: 'Order from the menu, hear a band over dinner or dress up for a hotel ball. Check whether the price is for the meal itself or for a voucher you spend on the night.',
     items: [
       { id: 63, name: 'The Deck Bangkok', area: 'Sukhumvit 20, à la carte', time: 'From 19:00', price: 'No cover', status: 'Ask the restaurant to confirm a table',
